@@ -22,6 +22,7 @@
     --serif: "Source Serif 4", Harding, Palatino, "Palatino Linotype", Georgia, serif;
     --sans: Inter, Graphik, "Helvetica Neue", Helvetica, Arial, sans-serif;
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --measure: 40rem;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -33,7 +34,7 @@
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--page); color: var(--ink); font: 400 18px/1.62 var(--serif); -webkit-font-smoothing: antialiased; }
   .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px; }
-  .prose { max-width: 70ch; }
+  .prose { max-width: var(--measure); }
   a { color: var(--link); text-decoration: none; }
   a:hover { text-decoration: underline; }
   a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
@@ -61,17 +62,17 @@
 
   .proj { border-top: 1px solid var(--line); padding: 40px 0 44px; }
   .proj:first-of-type { border-top: 2px solid var(--ink); }
-  .proj h3 { font: 700 clamp(1.35rem, 2.6vw, 1.75rem)/1.22 var(--serif); letter-spacing: -0.008em; margin: 0 0 14px; max-width: 30ch; }
+  .proj h3 { font: 700 clamp(1.35rem, 2.6vw, 1.75rem)/1.22 var(--serif); letter-spacing: -0.008em; margin: 0 0 14px; max-width: var(--measure); }
   .status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 13px; font: 400 0.84rem var(--sans); color: var(--muted); margin-bottom: 22px; }
   .status span + span { border-left: 1px solid var(--line); padding-left: 13px; }
   .status em { font-style: italic; }
   .status a { color: var(--link); }
 
-  .result { font: 600 1.22rem/1.42 var(--serif); color: var(--crimson); max-width: 50ch; margin: 0 0 26px; }
+  .result { font: 600 1.22rem/1.42 var(--serif); color: var(--crimson); max-width: var(--measure); margin: 0 0 26px; }
   .hl { color: var(--crimson); font-weight: 600; }
 
   h4 { font: 600 0.72rem/1.4 var(--sans); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 26px 0 9px; }
-  .proj p, .proj li { max-width: 70ch; }
+  .proj p, .proj li { max-width: var(--measure); }
   ul { margin: 0; padding-left: 22px; }
   li { margin-bottom: 9px; }
   li strong { font-weight: 700; }
