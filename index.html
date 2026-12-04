@@ -85,6 +85,14 @@
   details h4 { margin-top: 16px; }
   details ul { font-size: 0.95rem; }
 
+  /* even line lengths: flush left and right, hyphenated */
+  .prose p, .proj p, .proj li, .panel li, .fig-note {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  h1, h2, h3, .tagline, .result { text-wrap: balance; }
   .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 26px; }
   .chip { font: 400 0.75rem var(--sans); color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 4px 10px; }
 
@@ -186,6 +194,7 @@
   }
   @media (max-width: 700px) {
     body { font-size: 17px; }
+    .prose p, .proj p, .proj li, .panel li, .fig-note { text-align: left; hyphens: none; }
     header { padding: 52px 0 18px; }
   }
 </style>
@@ -343,6 +352,7 @@
     <a href="#projects">Projects</a>
     <a href="#honors">Honors</a>
     <a href="#education">Education</a>
+    <a href="#employment">Employment</a>
   </div>
 </nav>
 
@@ -1207,6 +1217,17 @@
       <ul>
         <li><strong>Ph.D., Molecular Pharmaceutics</strong>, University of Utah (2021&ndash;2027), defending February 2027, GPA 3.95</li>
         <li><strong>Doctorate in Pharmacy (PharmD)</strong>, Tehran University of Medical Sciences (2017)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="employment">
+    <h2>Employment</h2>
+    <div class="panel">
+      <ul>
+        <li><strong>Graduate Research Assistant</strong>, Safavi-Hemami Lab, University of Utah (July 2024 &ndash; present). AI-driven peptide discovery and insulin design, from transcriptome mining and model training through receptor pharmacology and animal studies.</li>
+        <li><strong>Graduate Research Assistant</strong>, University of Utah (February 2021 &ndash; May 2023). Doctoral research in molecular pharmaceutics.</li>
+        <li><strong>Pharmacist</strong>, community and hospital practice, Iran (prior to 2021). Several years of licensed practice in both settings, following the PharmD at Tehran University of Medical Sciences.</li>
       </ul>
     </div>
   </section>
