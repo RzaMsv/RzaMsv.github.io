@@ -3,100 +3,337 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reza Moosavi, PharmD, PhD | AI-Driven Drug Discovery</title>
-<meta name="description" content="Reza Moosavi, PharmD, PhD. AI-driven peptide discovery and protein design with experimental validation: insulin evolution, venom insulins, and peptide-receptor deep learning.">
+<title>Reza Moosavi, PharmD, PhD | AI-Driven Peptide Discovery and Protein Design</title>
+<meta name="description" content="Reza Moosavi, PharmD, PhD. AI-driven peptide discovery and protein design, from sequence mining and model training to preclinical trials: peptide-receptor deep learning, venom insulins, insulin evolution and analog design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fafaf8;
+    --page: #ffffff;
+    --band: #f7f7f7;
     --card: #ffffff;
-    --text: #1d2327;
-    --muted: #5b6770;
-    --accent: #1f5fae;
-    --line: #e3e6e8;
-    --chip: #eaf1fa;
+    --ink: #222222;
+    --muted: #666666;
+    --line: #d9d9d9;
+    --link: #006699;
+    --crimson: #b01030;
+    --bar: #000000;
+    --serif: "Source Serif 4", Harding, Palatino, "Palatino Linotype", Georgia, serif;
+    --sans: Inter, Graphik, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #14181b;
-      --card: #1c2125;
-      --text: #e8ecef;
-      --muted: #9aa6af;
-      --accent: #6aa5ee;
-      --line: #2c3338;
-      --chip: #233447;
+      --page: #15171a; --band: #1e2126; --card: #1a1d21; --ink: #e9eaec;
+      --muted: #9aa1a8; --line: #30353b; --link: #76b8d4; --crimson: #ff6f8c; --bar: #000000;
     }
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
-  a { color: var(--accent); text-decoration: none; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 400 18px/1.62 var(--serif); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+  .prose { max-width: 70ch; }
+  a { color: var(--link); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  section, .proj { scroll-margin-top: 64px; }
 
-  header { padding: 64px 0 32px; }
-  h1 { font-size: 2.4rem; margin: 0 0 4px; letter-spacing: -0.02em; }
-  .tagline { font-size: 1.15rem; color: var(--muted); margin: 0 0 6px; }
-  .affil { font-size: 0.95rem; color: var(--muted); margin: 0 0 18px; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 0.95rem; }
-  .links a { font-weight: 600; }
+  header { padding: 72px 0 24px; }
+  h1 { font: 700 clamp(2.5rem, 6vw, 3.9rem)/1.06 var(--serif); letter-spacing: -0.012em; margin: 0 0 14px; }
+  h1 .deg { display: block; font: 400 1.15rem/1.4 var(--sans); color: var(--muted); margin-top: 14px; letter-spacing: 0.01em; }
+  .tagline { font: 400 clamp(1.25rem, 2.2vw, 1.55rem)/1.42 var(--serif); max-width: 34ch; margin: 0 0 18px; }
+  .affil { font: 400 0.95rem/1.5 var(--sans); color: var(--muted); margin: 0 0 26px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a { font: 500 0.875rem var(--sans); border: 1px solid var(--line); border-radius: 2px; padding: 8px 15px; color: var(--link); }
+  .links a:hover { text-decoration: none; background: var(--band); border-color: var(--link); }
 
-  nav { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
-  nav .wrap { display: flex; gap: 20px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
-  nav a { color: var(--muted); font-size: 0.92rem; white-space: nowrap; }
-  nav a:hover { color: var(--accent); text-decoration: none; }
+  .hero-fig { margin: 42px 0 0; overflow-x: auto; scrollbar-width: thin; }
 
-  section { padding: 40px 0 8px; }
-  h2 { font-size: 1.4rem; margin: 0 0 16px; letter-spacing: -0.01em; }
-  p { margin: 0 0 14px; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--bar); margin-top: 50px; }
+  nav .wrap { display: flex; gap: 26px; overflow-x: auto; padding-top: 13px; padding-bottom: 13px; }
+  nav a { color: #fff; font: 500 0.8125rem var(--sans); letter-spacing: 0.01em; white-space: nowrap; opacity: .88; }
+  nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 
-  .grid { display: grid; gap: 20px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 22px 24px;
+  section { padding: 60px 0 4px; }
+  h2 { font: 700 clamp(1.7rem, 3.4vw, 2.3rem)/1.15 var(--serif); letter-spacing: -0.01em; margin: 0 0 22px; }
+  p { margin: 0 0 17px; }
+
+  .proj { border-top: 1px solid var(--line); padding: 40px 0 44px; }
+  .proj:first-of-type { border-top: 2px solid var(--ink); }
+  .proj h3 { font: 700 clamp(1.35rem, 2.6vw, 1.75rem)/1.22 var(--serif); letter-spacing: -0.008em; margin: 0 0 14px; max-width: 30ch; }
+  .status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 13px; font: 400 0.84rem var(--sans); color: var(--muted); margin-bottom: 22px; }
+  .status span + span { border-left: 1px solid var(--line); padding-left: 13px; }
+  .status em { font-style: italic; }
+  .status a { color: var(--link); }
+
+  .result { font: 600 1.22rem/1.42 var(--serif); color: var(--crimson); max-width: 50ch; margin: 0 0 26px; }
+  .hl { color: var(--crimson); font-weight: 600; }
+
+  h4 { font: 600 0.72rem/1.4 var(--sans); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 26px 0 9px; }
+  .proj p, .proj li { max-width: 70ch; }
+  ul { margin: 0; padding-left: 22px; }
+  li { margin-bottom: 9px; }
+  li strong { font-weight: 700; }
+
+  details { margin-top: 26px; background: var(--band); border: 1px solid var(--line); border-radius: 2px; padding: 0 22px; }
+  summary { cursor: pointer; font: 500 0.9rem var(--sans); padding: 14px 0; list-style: none; color: var(--link); }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+"; display: inline-block; width: 1.3em; }
+  details[open] summary::before { content: "\2013"; }
+  details[open] { padding-bottom: 20px; }
+  details h4 { margin-top: 16px; }
+  details ul { font-size: 0.95rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 26px; }
+  .chip { font: 400 0.75rem var(--sans); color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 4px 10px; }
+
+  .panel { background: var(--band); border: 1px solid var(--line); border-radius: 2px; padding: 26px 30px; }
+  .panel ul { padding-left: 20px; }
+  .panel li:last-child { margin-bottom: 0; }
+
+  footer { margin-top: 64px; padding: 26px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font: 400 0.85rem var(--sans); }
+
+  .projfig { margin: 30px 0 10px; overflow-x: auto; scrollbar-width: thin; }
+  .fig-svg { display: block; width: 100%; max-width: 640px; min-width: 520px; height: auto; }
+  .fig-svg.wide { max-width: 780px; min-width: 660px; }
+  .fig-svg.strip { max-width: 900px; min-width: 700px; }
+  .fig-note { font: 400 0.82rem/1.55 var(--sans); color: var(--muted); max-width: 62ch; margin: 14px 0 0; }
+  .fig-note strong { color: var(--ink); font-weight: 700; }
+  .fig-svg a { text-decoration: none; }
+  .fig-svg text.seq { font: 500 10.5px var(--mono); fill: var(--muted); }
+  .fig-svg text.cys { font: 600 11px var(--mono); fill: var(--crimson); }
+  .fig-svg text.gap { font: 500 11px var(--mono); fill: var(--muted); opacity: .45; }
+  .fig-svg text.bit1 { font: 600 10.5px var(--mono); fill: var(--crimson); }
+  .fig-svg text.bit0 { font: 500 10.5px var(--mono); fill: var(--muted); opacity: .7; }
+  .fig-svg text.glabel { font: 600 12.5px var(--sans); fill: var(--ink); }
+  .fig-svg text.gnote { font: 400 11.5px var(--sans); fill: var(--muted); }
+  .fig-svg text.hlnote { font: 600 11.5px var(--sans); fill: var(--crimson); }
+  .fig-svg text.bandlab { font: 500 11.5px var(--sans); fill: var(--ink); }
+  .fig-svg text.striplab { font: 400 11.5px var(--sans); fill: var(--muted); }
+  .fig-svg text.ficap { font: 600 8.5px var(--sans); fill: var(--muted); letter-spacing: .1em; }
+  .fig-svg text.fival { font: 400 10.5px var(--mono); fill: var(--muted); }
+  .fig-svg text.chiptx { font: 500 9.5px var(--sans); fill: var(--ink); }
+  .fig-svg text.btntx { font: 600 11px var(--sans); fill: var(--page); }
+  .fig-svg text.quotetx { font: italic 400 12.5px var(--serif); fill: var(--ink); }
+  .fig-svg text.codetx { font: 500 10px var(--mono); fill: var(--muted); }
+  .fig-svg text.agenttx { font: 600 10px var(--sans); fill: var(--crimson); }
+  .fig-svg .panelcard { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+  .fig-svg .stepcard { fill: var(--band); stroke: var(--line); stroke-width: .8; }
+  .fig-svg .field { fill: var(--band); stroke: var(--line); stroke-width: .8; }
+  .fig-svg .chipbox { fill: var(--card); stroke: var(--line); stroke-width: .9; }
+  .fig-svg .chipsel { fill: var(--card); stroke: var(--crimson); stroke-width: 1.4; }
+  .fig-svg .btn { fill: var(--ink); }
+  .fig-svg .agentdot { fill: var(--crimson); }
+  .fig-svg .hit { fill: transparent; }
+  .fig-svg a:hover .hit { fill: var(--band); }
+  .fig-svg a:hover text.striplab { fill: var(--crimson); }
+  .fig-svg a:focus-visible .hit { fill: var(--band); outline: 2px solid var(--link); }
+  .fig-svg .chain-rail { fill: var(--card); stroke: var(--muted); stroke-width: 1.1; }
+  .fig-svg .chain-single { fill: none; stroke: var(--muted); stroke-width: 5; stroke-linecap: round; opacity: .8; }
+  .fig-svg .ss { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+  .fig-svg .ss4 { stroke: var(--crimson); stroke-width: 2.1; fill: none; }
+  .fig-svg .cysdot { fill: var(--muted); }
+  .fig-svg .cysdot4 { fill: var(--crimson); }
+  .fig-svg .pointer { fill: none; stroke: var(--crimson); stroke-width: 1; opacity: .55; }
+  .fig-svg .divider { stroke: var(--line); }
+  .fig-svg .band { fill: var(--card); stroke: var(--ink); stroke-width: 1.1; }
+  .fig-svg .cell { fill: var(--card); stroke: var(--line); stroke-width: .8; }
+  .fig-svg .colhl { fill: none; stroke: var(--crimson); stroke-width: 1.6; }
+  .fig-svg .node { fill: var(--card); stroke: var(--muted); stroke-width: 1.2; }
+  .fig-svg .node-hl { fill: var(--card); stroke: var(--crimson); stroke-width: 1.8; }
+  .fig-svg .edge { stroke: var(--muted); stroke-width: 1; opacity: .55; }
+  .fig-svg .dash { fill: none; stroke: var(--crimson); stroke-width: 1; stroke-dasharray: 3 3; opacity: .85; }
+  .fig-svg .tok { fill: var(--card); stroke: var(--ink); stroke-width: 1; }
+  .fig-svg .attn line { stroke: var(--crimson); opacity: .5; }
+  .fig-svg .feed { fill: none; stroke: var(--muted); stroke-width: 1; opacity: .7; }
+  .fig-svg .score { fill: var(--crimson); }
+  .fig-svg .axis { stroke: var(--line); stroke-width: 1; }
+  .fig-svg .tick { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
+  .fig-svg .arrowline { stroke: var(--muted); stroke-width: 1; opacity: .6; }
+  .fig-svg .arrowhead { fill: var(--muted); opacity: .6; }
+  .fig-svg .dot-a { fill: var(--ink); opacity: .72; }
+  .fig-svg .dot-b { fill: var(--muted); }
+  .fig-svg .dot-c { fill: var(--crimson); }
+  .fig-svg .loopring { fill: none; stroke: var(--line); stroke-width: 1.4; }
+  .fig-svg .barm { fill: var(--line); }
+  .fig-svg .barc { fill: var(--crimson); opacity: .8; }
+  .fig-svg .pig-body { fill: var(--card); stroke: var(--muted); stroke-width: 1.7; stroke-linejoin: round; }
+  .fig-svg .pig-ear { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; stroke-linejoin: round; }
+  .fig-svg .pig-far { fill: none; stroke: var(--muted); stroke-width: 1.5; opacity: .45; stroke-linecap: round; }
+  .fig-svg .pig-l { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; }
+  .fig-svg .pig-f { fill: var(--muted); }
+  .fig-svg .syr-l { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; }
+  .fig-svg rect.syr-l { fill: var(--card); }
+  .fig-svg .plunger { fill: var(--crimson); }
+  .fig-svg .drop { fill: var(--crimson); opacity: 0; }
+  .fig-svg .ripple { fill: none; stroke: var(--crimson); stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .fig-svg .gluc { fill: none; stroke: var(--crimson); stroke-width: 1.9; stroke-linecap: round; stroke-dasharray: 430; stroke-dashoffset: 430; }
+  .anim .syr { animation: syr-drop 9s ease-in-out infinite; }
+  .anim .plunger { animation: syr-push 9s ease-in-out infinite; }
+  .anim .drop { animation: syr-bead 9s linear infinite; }
+  .anim .ripple { animation: syr-ripple 9s ease-out infinite; }
+  .anim .gluc { animation: gluc-draw 9s ease-in-out infinite; }
+  @keyframes syr-drop { 0% { transform: translateY(-7px); } 9%, 88% { transform: translateY(2px); } 97%, 100% { transform: translateY(-7px); } }
+  @keyframes syr-push { 0%, 9% { transform: translateY(0); } 17%, 88% { transform: translateY(34px); } 97%, 100% { transform: translateY(0); } }
+  @keyframes syr-bead { 0%, 13% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; transform: translateY(2px); } 22% { opacity: 1; transform: translateY(38px); } 24%, 100% { opacity: 0; transform: translateY(38px); } }
+  @keyframes syr-ripple { 0%, 22% { opacity: 0; transform: scale(.35); } 27% { opacity: .85; } 46%, 100% { opacity: 0; transform: scale(3.6); } }
+  @keyframes gluc-draw { 0%, 21% { stroke-dashoffset: 430; } 64%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 430; } }
+  @media (prefers-reduced-motion: reduce) {
+    .anim .syr, .anim .plunger, .anim .drop, .anim .ripple, .anim .gluc { animation: none; }
+    .anim .gluc { stroke-dashoffset: 0; }
+    .anim .plunger { transform: translateY(34px); }
   }
-  .card h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.35; }
-  .card h4 { margin: 18px 0 6px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  .card p { margin: 0 0 10px; }
-  .meta { color: var(--muted); font-size: 0.88rem; margin-bottom: 10px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-  .chip { background: var(--chip); color: var(--accent); font-size: 0.78rem; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
-  ul { margin: 0; padding-left: 20px; }
-  li { margin-bottom: 6px; }
-  .card ul { margin: 0 0 10px; font-size: 0.95rem; }
-  .card li { margin-bottom: 5px; }
-
-  details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
-  summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--accent); }
-  details[open] summary { margin-bottom: 4px; }
-
-  .two { display: grid; gap: 16px; grid-template-columns: 1fr; }
-  @media (min-width: 700px) { .two { grid-template-columns: 1fr 1fr; } }
-  .skill-row { margin-bottom: 12px; }
-  .skill-row strong { display: block; font-size: 0.95rem; margin-bottom: 2px; }
-  .skill-row span { color: var(--muted); font-size: 0.93rem; }
-
-  footer { margin-top: 56px; padding: 24px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+  @media (max-width: 700px) {
+    body { font-size: 17px; }
+    header { padding: 52px 0 18px; }
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <h1>Reza Moosavi, PharmD, PhD</h1>
-    <p class="tagline">AI-driven peptide discovery and protein design, from sequence mining to experimental validation.</p>
-    <p class="affil">PhD in Molecular Pharmaceutics, University of Utah (expected 2026)</p>
+    <h1>Reza Moosavi<span class="deg">PharmD, PhD</span></h1>
+    <p class="tagline">AI-driven peptide discovery and protein design, from sequence mining and model training to preclinical trials.</p>
+    <p class="affil">PhD in Molecular Pharmaceutics, University of Utah, defending February 2027</p>
     <div class="links">
       <a href="https://www.linkedin.com/in/reza-moosavi-1933a518a">LinkedIn</a>
       <a href="https://scholar.google.com/citations?user=WJsn2kQAAAAJ&hl=en&oi=ao">Google Scholar</a>
       <a href="https://github.com/RzaMsv">GitHub</a>
       <a href="mailto:Reza.Moosavi@utah.edu">Email</a>
     </div>
+    <figure class="hero-fig">
+      <svg class="fig-svg strip" viewBox="0 0 876 124" role="img" aria-label="Six project glyphs: venom insulin architecture, potency engineering in pigs, peptide-receptor deep learning, structure classification, cluster tooling, and generative design.">
+      <a href="#rolani">
+      <rect class="hit" x="6" y="6" width="134" height="112" rx="4"/>
+      <rect class="chain-rail" x="34" y="40" width="86" height="8" rx="4"/>
+      <rect class="chain-rail" x="24" y="70" width="100" height="8" rx="4"/>
+      <path class="ss" d="M50,39 C50,22 76,22 76,39"/>
+      <line class="ss" x1="60" y1="49" x2="52" y2="69"/>
+      <line class="ss" x1="106" y1="49" x2="96" y2="69"/>
+      <path class="ss4" d="M34,79 C34,96 70,96 70,79"/>
+      <text class="striplab" x="73.0" y="112.0" text-anchor="middle">venom insulin architecture</text>
+      </a>
+      <a href="#g1">
+      <rect class="hit" x="152" y="6" width="134" height="112" rx="4"/>
+      <g transform="translate(168.0,16) scale(0.42) translate(-98,-86)">
+      <path class="pig-body" d="M100,124 C98,104 120,94 150,94 C176,94 194,98 206,104 C212,96 224,92 236,98 C246,103 251,110 252,116 L266,117 C276,118 277,133 267,135 L251,137 C247,143 236,150 222,152 C213,153 208,156 205,161 C204,174 204,186 204,196 L191,196 C191,184 190,172 187,162 C172,168 152,169 141,166 C140,178 140,188 140,196 L127,196 C127,184 126,173 123,163 C110,158 100,144 100,124 Z"/>
+      <path class="pig-ear" d="M204,104 L213,78 L228,98 Z"/>
+      <circle class="pig-f" cx="231" cy="113" r="2.6"/>
+      <path class="pig-l" d="M100,126 c-12,-8 -22,3 -13,11 c8,6 16,-1 9,-8"/>
+      </g>
+      <circle class="cysdot4" cx="212" cy="26" r="3.4"/>
+      <path class="ss4" d="M212,30 L212,42"/>
+      <text class="striplab" x="219.0" y="112.0" text-anchor="middle">potency engineering</text>
+      </a>
+      <a href="#gpcr">
+      <rect class="hit" x="298" y="6" width="134" height="112" rx="4"/>
+      <rect class="cell" x="308.0" y="34.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="315.0" y="34.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="322.0" y="34.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="329.0" y="34.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="336.0" y="34.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="343.0" y="34.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="350.0" y="34.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="357.0" y="34.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="308.0" y="41.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="315.0" y="41.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="322.0" y="41.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="329.0" y="41.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="336.0" y="41.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="343.0" y="41.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="350.0" y="41.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="357.0" y="41.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="308.0" y="48.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="315.0" y="48.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="322.0" y="48.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="329.0" y="48.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="336.0" y="48.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="343.0" y="48.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="350.0" y="48.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="357.0" y="48.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="308.0" y="55.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="315.0" y="55.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="322.0" y="55.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="329.0" y="55.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="336.0" y="55.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="343.0" y="55.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="350.0" y="55.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="357.0" y="55.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="308.0" y="62.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="315.0" y="62.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="322.0" y="62.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="329.0" y="62.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="336.0" y="62.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="343.0" y="62.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="350.0" y="62.0" width="7.0" height="7.0"/>
+      <rect class="cell" x="357.0" y="62.0" width="7.0" height="7.0"/>
+      <rect class="colhl" x="329.0" y="34.0" width="7.0" height="35.0"/>
+      <path class="dash" d="M332.5,72.0 C352.0,86 378.0,74 392.0,58"/>
+      <circle class="node" cx="396" cy="56" r="4.2"/>
+      <circle class="node" cx="410" cy="74" r="4.2"/>
+      <circle class="node" cx="388" cy="80" r="4.2"/>
+      <line class="edge" x1="396" y1="56" x2="410" y2="74"/>
+      <line class="edge" x1="396" y1="56" x2="388" y2="80"/>
+      <line class="edge" x1="410" y1="74" x2="388" y2="80"/>
+      <text class="striplab" x="365.0" y="112.0" text-anchor="middle">peptide-receptor AI</text>
+      </a>
+      <a href="#mbe">
+      <rect class="hit" x="444" y="6" width="134" height="112" rx="4"/>
+      <text class="bit0" x="458.0" y="44.0" text-anchor="middle">0</text>
+      <text class="bit1" x="469.0" y="44.0" text-anchor="middle">1</text>
+      <text class="bit0" x="480.0" y="44.0" text-anchor="middle">0</text>
+      <text class="bit0" x="491.0" y="44.0" text-anchor="middle">0</text>
+      <text class="bit1" x="502.0" y="44.0" text-anchor="middle">1</text>
+      <text class="bit1" x="458.0" y="60.0" text-anchor="middle">1</text>
+      <text class="bit0" x="469.0" y="60.0" text-anchor="middle">0</text>
+      <text class="bit0" x="480.0" y="60.0" text-anchor="middle">0</text>
+      <text class="bit1" x="491.0" y="60.0" text-anchor="middle">1</text>
+      <text class="bit0" x="502.0" y="60.0" text-anchor="middle">0</text>
+      <path class="arrowline" d="M522,52 L534,52"/>
+      <path class="arrowhead" d="M534,48 L539,52 L534,56 Z"/>
+      <circle class="dot-a" cx="550" cy="38" r="3.2"/>
+      <circle class="dot-a" cx="558" cy="44" r="3.2"/>
+      <circle class="dot-a" cx="552" cy="48" r="3.2"/>
+      <circle class="dot-b" cx="564" cy="66" r="3.2"/>
+      <circle class="dot-b" cx="556" cy="72" r="3.2"/>
+      <circle class="dot-b" cx="566" cy="76" r="3.2"/>
+      <circle class="dot-c" cx="544" cy="78" r="3.2"/>
+      <circle class="dot-c" cx="550" cy="84" r="3.2"/>
+      <text class="striplab" x="511.0" y="112.0" text-anchor="middle">structure classification</text>
+      </a>
+      <a href="#single">
+      <rect class="hit" x="590" y="6" width="134" height="112" rx="4"/>
+      <circle class="loopring" cx="657.0" cy="60.0" r="26.0"/>
+      <circle class="node-hl" cx="657.0" cy="34.0" r="4.6"/>
+      <circle class="node" cx="683.0" cy="60.0" r="4.6"/>
+      <circle class="node" cx="657.0" cy="86.0" r="4.6"/>
+      <circle class="node" cx="631.0" cy="60.0" r="4.6"/>
+      <path class="arrowhead" d="M682.0,56.0 l4.5,-3 l0,6 Z"/>
+      <text class="striplab" x="657.0" y="112.0" text-anchor="middle">generative design</text>
+      </a>
+      <a href="#sina">
+      <rect class="hit" x="736" y="6" width="134" height="112" rx="4"/>
+      <rect class="band" x="748" y="28" width="58" height="64" rx="5"/>
+      <rect class="field" x="756" y="35" width="42" height="7" rx="3"/>
+      <rect class="field" x="756" y="47" width="42" height="7" rx="3"/>
+      <rect class="chipbox" x="756" y="59" width="18" height="8" rx="2.5"/>
+      <rect class="chipsel" x="778" y="59" width="18" height="8" rx="2.5"/>
+      <rect class="chipbox" x="756" y="70" width="18" height="8" rx="2.5"/>
+      <rect class="chipbox" x="778" y="70" width="18" height="8" rx="2.5"/>
+      <rect class="btn" x="756" y="81" width="42" height="8" rx="3"/>
+      <path class="arrowline" d="M810,60 L820,60"/>
+      <path class="arrowhead" d="M820,56 L825,60 L820,64 Z"/>
+      <circle class="agentdot" cx="840" cy="46" r="6"/>
+      <rect class="barc" x="828" y="62" width="28" height="5" rx="2.5"/>
+      <rect class="barm" x="828" y="71" width="20" height="5" rx="2.5"/>
+      <rect class="barm" x="828" y="80" width="24" height="5" rx="2.5"/>
+      <text class="striplab" x="803.0" y="112.0" text-anchor="middle">agentic HPC</text>
+      </a>
+      </svg>
+      <figcaption class="fig-note">Six strands of the same problem, from venom-gland transcriptomes to the clusters the work runs on. Each one opens the project below.</figcaption>
+    </figure>
   </div>
 </header>
 
@@ -104,8 +341,6 @@
   <div class="wrap">
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
-    <a href="#code">Code</a>
-    <a href="#skills">Skills</a>
     <a href="#honors">Honors</a>
     <a href="#education">Education</a>
   </div>
@@ -115,251 +350,850 @@
 
   <section id="about">
     <h2>About</h2>
-    <p>I work at the intersection of machine learning, structural bioinformatics and experimental validation. My research focuses on insulin therapeutics: mining the natural diversity of insulin-like peptides across the animal kingdom, understanding how that diversity evolved, and using it to design better insulin analogs that are then tested in the lab.</p>
-    <p>I build end-to-end computational pipelines, from sequence curation and language-model embeddings to structure prediction, docking and automated high-throughput screening, and the best designs go on to yeast display, receptor assays and animal studies. I also develop deep learning models that predict which receptors uncharacterized peptides bind.</p>
-    <p>The projects below describe the work in more detail than a CV allows. Each one has a short summary, the key results, and a collapsible section with the technical details.</p>
+    <div class="prose">
+      <p>I work at the intersection of machine learning, structural bioinformatics and experimental validation. My research focuses on insulin therapeutics: mining the natural diversity of insulin-like peptides across the animal kingdom, understanding how that diversity evolved, and using it to design better insulin analogs that are then tested in the lab.</p>
+      <p>I build end-to-end computational pipelines, from sequence curation and language-model embeddings to structure prediction, docking and automated high-throughput screening, and the best designs go on to yeast display, receptor assays and animal studies. I also develop deep learning models that predict which receptors uncharacterized peptides bind.</p>
+      <p>The projects below describe the work in more detail than a CV allows. Each one opens with the result that matters, then the background, what I did, and a collapsible section with the technical details.</p>
+    </div>
   </section>
 
   <section id="projects">
     <h2>Research Projects</h2>
-    <div class="grid">
 
-      <!-- 1. MBE -->
-      <div class="card">
-        <h3>The Origin and Diversity of Insulin Sequences and Structures in Nature</h3>
-        <div class="meta">First author &middot; Under review, <em>Molecular Biology and Evolution</em></div>
+    <!-- 1. Conus rolani -->
+    <article class="proj" id="rolani">
+      <h3>Insulin Diversification in <em>Conus rolani</em> and Venom-Inspired Human Analogs</h3>
+      <div class="status"><span>First author</span><span>Under review, <em>Nature Communications</em></span><span>NIH T32 training grant</span></div>
 
-        <h4>Background</h4>
-        <p>Insulin belongs to an ancient superfamily of peptide hormones that includes insulin-like peptides (ILPs), insulin-like growth factors (IGFs) and relaxins. They regulate growth, metabolism, development and reproduction across animals. Where the insulin signaling system first arose, and how far its structural diversity extends, were still open questions, especially in invertebrates. That diversity also matters for medicine, because natural variants such as guinea pig, chicken, cone snail and viral insulins have already inspired therapeutic analogs.</p>
+      <p class="result">The first four-disulfide insulin shown to activate the human insulin receptor, and humanized analogs built from it that lower glucose in animals.</p>
 
-        <h4>What I did</h4>
-        <p>I built the most comprehensive survey of the insulin superfamily to date. Starting from 243 validated seed sequences, I mined public databases and curated a final dataset of 7,020 insulin-family sequences. I then used it to trace the evolutionary history of insulin signaling, classify the structural diversity of the family, and map the residue-level constraints that hold the insulin fold together.</p>
+      <h4>Background</h4>
+      <p>Human insulin has three disulfide bonds, and so do the venom insulins described in cone snails so far. Insulins with a fourth bond are attractive because the extra constraint could give a more stable molecule, but none reported before this work, natural or engineered, activated the human insulin receptor meaningfully. Most cone snails studied to date also use a limited repertoire of specialized venom insulins. <em>C. rolani</em> turned out to be different: it produces a diverse cocktail of insulin variants that differ in mature A- and B-chain sequence, chain length, post-translational modifications and disulfide connectivity.</p>
 
-        <h4>Key results</h4>
+      <h4>What I did</h4>
+      <p>I mined <span class="hl">over 330 venom-gland transcriptomes</span> and clustered the insulins they encode by predicted disulfide connectivity, using the cysteine-pattern method from the evolution study. A rare four-disulfide class fell out of that clustering, which is why this species was chosen for full follow-up. The project then ran from computational discovery through genomics, venom proteomics, chemical synthesis, receptor pharmacology and biophysics, and ended in the design of humanized analogs built on what the natural peptides revealed.</p>
+
+      <figure class="projfig">
+        <svg class="fig-svg" viewBox="0 0 640 262" role="img" aria-label="Human insulin with three disulfide bonds beside the Conus rolani class, whose fourth bond, in crimson, lies within the B chain between its N-terminus and its central helix.">
+        <text class="glabel" x="138.0" y="30.0" text-anchor="middle">human insulin</text>
+        <rect class="chain-rail" x="54.0" y="72.5" width="168.0" height="11" rx="5.5"/>
+        <rect class="chain-rail" x="30.0" y="144.5" width="216.0" height="11" rx="5.5"/>
+        <text class="gnote" x="42.0" y="82.0" text-anchor="end">A</text>
+        <text class="gnote" x="18.0" y="154.0" text-anchor="end">B</text>
+        <path class="ss" d="M90.0,71.0 C90.0,44.0 146.0,44.0 146.0,71.0"/>
+        <line class="ss" x1="104.0" y1="85.0" x2="86.0" y2="143.0"/>
+        <line class="ss" x1="202.0" y1="85.0" x2="184.0" y2="143.0"/>
+        <circle class="cysdot" cx="90.0" cy="78.0" r="3.4"/>
+        <circle class="cysdot" cx="146.0" cy="78.0" r="3.4"/>
+        <circle class="cysdot" cx="104.0" cy="78.0" r="3.4"/>
+        <circle class="cysdot" cx="202.0" cy="78.0" r="3.4"/>
+        <circle class="cysdot" cx="86.0" cy="150.0" r="3.4"/>
+        <circle class="cysdot" cx="184.0" cy="150.0" r="3.4"/>
+        <text class="gnote" x="138.0" y="242.0" text-anchor="middle">three disulfide bonds</text>
+        <line class="divider" x1="330" y1="44" x2="330" y2="226"/>
+        <text class="glabel" x="478.0" y="30.0" text-anchor="middle">Conus rolani class</text>
+        <rect class="chain-rail" x="394.0" y="72.5" width="168.0" height="11" rx="5.5"/>
+        <rect class="chain-rail" x="370.0" y="144.5" width="216.0" height="11" rx="5.5"/>
+        <text class="gnote" x="382.0" y="82.0" text-anchor="end">A</text>
+        <text class="gnote" x="358.0" y="154.0" text-anchor="end">B</text>
+        <path class="ss" d="M430.0,71.0 C430.0,44.0 486.0,44.0 486.0,71.0"/>
+        <line class="ss" x1="444.0" y1="85.0" x2="426.0" y2="143.0"/>
+        <line class="ss" x1="542.0" y1="85.0" x2="524.0" y2="143.0"/>
+        <circle class="cysdot" cx="430.0" cy="78.0" r="3.4"/>
+        <circle class="cysdot" cx="486.0" cy="78.0" r="3.4"/>
+        <circle class="cysdot" cx="444.0" cy="78.0" r="3.4"/>
+        <circle class="cysdot" cx="542.0" cy="78.0" r="3.4"/>
+        <circle class="cysdot" cx="426.0" cy="150.0" r="3.4"/>
+        <circle class="cysdot" cx="524.0" cy="150.0" r="3.4"/>
+        <path class="ss4" d="M384.0,157.0 C384.0,186.0 474.0,186.0 474.0,157.0"/>
+        <circle class="cysdot4" cx="384.0" cy="150.0" r="4"/>
+        <circle class="cysdot4" cx="474.0" cy="150.0" r="4"/>
+        <text class="gnote" x="384.0" y="134.0" text-anchor="middle">N-term</text>
+        <text class="gnote" x="474.0" y="134.0" text-anchor="middle">central helix</text>
+        <text class="hlnote" x="429.0" y="206.0" text-anchor="middle">fourth bond, inside the B chain</text>
+        <text class="gnote" x="478.0" y="242.0" text-anchor="middle">four disulfide bonds</text>
+        </svg>
+        <figcaption class="fig-note"><strong>Fig. 1 |</strong> Human insulin is held together by three disulfide bonds. This class carries a fourth, in crimson, within the B chain itself, tying its N-terminus to the central helix. That extra covalent constraint had, in every earlier case, cost the peptide its activity on the human receptor.</figcaption>
+      </figure>
+
+      <h4>Key results</h4>
+      <ul>
+        <li><strong>Found by architecture, not sequence.</strong> Clustering on predicted disulfide connectivity surfaced <span class="hl">a four-disulfide class invisible to sequence similarity</span>, restricted to three related species.</li>
+        <li><strong>Real venom components.</strong> Transcriptomics, PCR and venom proteomics confirmed the peptides are expressed and secreted, and a genome assembly with comparative genomics explained why this species carries so many insulin variants.</li>
+        <li><strong>Active on the human receptor.</strong> Synthesized and validated against native venom, the peptide is <span class="hl">the first four-disulfide insulin with meaningful activity</span> at the human insulin receptor, and it is monomeric, highly soluble and resistant to aggregation.</li>
+        <li><strong>Humanized analogs.</strong> Venom-derived features grafted onto a human insulin scaffold kept substantial potency and <span class="hl">lowered glucose strongly in animals</span>.</li>
+      </ul>
+
+      <details>
+        <summary>Methods</summary>
         <ul>
-          <li><strong>Where insulin exists.</strong> Insulin-like peptides occur in every animal lineage except sponges (Porifera) and comb jellies (Ctenophora). The dataset includes 3,969 chordate sequences from 831 species, 2,087 arthropod sequences from 499 species, and 320 nematode sequences from 56 species.</li>
-          <li><strong>A receptor without a ligand in sponges.</strong> Sponges carry genuine insulin receptor homologs. Insulin receptors from <em>Oscarella lobularis</em>, <em>Corticium candelabrum</em> and <em>Sycon ciliatum</em> cluster with the human receptor family, and the first two sit on the same chromosome. Yet a search of 220 sponge species and 1,945 transcriptomes found no real endogenous ligand. The few hits were scattered across samples and mapped to no genome, which points to contamination.</li>
-          <li><strong>A classic claim overturned.</strong> The one previously reported sponge insulin-like peptide is a rodent contaminant. It shares over 80% identity with rodent insulins and has since been re-annotated as rodent.</li>
-          <li><strong>Twelve structural classes.</strong> Classifying peptides by cysteine pattern, which reflects their possible disulfide bonding, gave 12 classes. The canonical Class I and the extra-bond Class II make up 85% of signal-peptide-containing sequences, and 10 of the 12 classes occur only in invertebrates. They include a nematode scaffold, a five-disulfide prawn peptide, a placozoan class with a new cross-link, cnidarian and rotifer classes, and a class with disulfides inside the C-peptide.</li>
-          <li><strong>Independent confirmation.</strong> Maximum-likelihood phylogenetics, CLANS sequence clustering and ESM-2 language-model embeddings each separated protostome from deuterostome sequences and resolved insulin, IGF and relaxin families on their own.</li>
-          <li><strong>Coevolution matches structure.</strong> Direct coupling analysis recovered three coevolving segments (the A-chain helices, the central B-chain helix and the B-chain C-terminus), plus four long-range couplings that line up with the contacts in the human insulin structure.</li>
-          <li><strong>A resource for design.</strong> Classes with extra disulfide bonds are candidate templates for more stable insulin analogs, and the dataset gives later projects a starting point for homology searches.</li>
+          <li>Transcriptome mining at scale, signal-peptide trimming, cysteine positions mapped to alignment columns and grouped by connectivity, extending the 12-class framework of the evolution study to a venomous lineage.</li>
+          <li>Whole-genome assembly, with transcriptomes reconstructed both genome-guided (STAR, StringTie) and de novo (Trinity), then compared.</li>
+          <li>MS/MS venom proteomics, PCR confirmation, solid-phase synthesis, co-elution against native venom, and disulfide mapping by enzymatic digestion with mass spectrometry.</li>
+          <li>Receptor activation assays, biophysical characterization of oligomeric state, solubility and aggregation, and in vivo glucose-lowering studies.</li>
         </ul>
+      </details>
 
-        <details>
-          <summary>Technical details</summary>
-          <h4>Sequence mining and curation</h4>
-          <ul>
-            <li>Iterative PSI-BLAST (3 to 5 rounds, E-value 0.005) against NCBI NR for each seed, collecting about 0.5 million hits, which reduced to 18,019 unique sequences.</li>
-            <li>Length filter of 50 to 500 residues, CD-HIT clustering at 95% identity, and an iterative keyword filter on sequence headers with manual review of ambiguous entries.</li>
-            <li>All remaining sequences folded with ESMFold on a single GPU. Structures at both extremes of the file-size distribution were inspected and aligned to the human insulin scaffold, giving 6,969 high-confidence sequences.</li>
-            <li>Phyla missing from the first pass (Placozoa, Phoronida, Xenacoelomorpha, Platyhelminthes, Nemertea) were added by targeted BLASTp and tBLASTn searches of transcriptome assemblies and from the literature, reaching 7,020 sequences.</li>
-          </ul>
-          <h4>Sponge analysis</h4>
-          <ul>
-            <li>Public sponge RNA-seq data from the NCBI SRA (more than 200 species, 1,945 samples) was trimmed with Trimmomatic and translated with Prodigal, giving about 160 million predicted proteins of 50 to 500 residues.</li>
-            <li>Searches combined BLAST, iterative hidden Markov model searches (four rounds) and Foldseek structure-based search. Insulin-like hits appeared in only 64 of 1,945 samples (37 of 220 species) and none mapped to 56 sponge genome assemblies, checked by BLASTp and tBLASTn.</li>
-            <li>For the receptor, 187 candidate sponge insulin receptors with confirmed genomic locations were placed on a phylogeny with all human receptor tyrosine kinases and on a second tree of insulin receptors from every major animal phylum.</li>
-          </ul>
-          <h4>Evolutionary, structural and coevolution analysis</h4>
-          <ul>
-            <li>Phylogeny: MAFFT alignment, IQ-TREE2 with ModelFinder, 1,000 ultrafast bootstrap replicates and SH-aLRT support, visualized in iTOL.</li>
-            <li>CLANS all-against-all BLASTp clustering, and ESM-2 mean-pooled embeddings with UMAP and DBSCAN.</li>
-            <li>Structural classes: signal peptides predicted with SignalP 6.0 (including a rescue step for truncated N-termini), each cysteine mapped to its alignment column, identical patterns collapsed, and representatives predicted with AlphaFold3 and checked by pLDDT.</li>
-            <li>Coevolution: EVcouplings direct coupling analysis on the 7,020-sequence alignment (effective sequence number about 2,350), compared with a C-alpha contact map of human insulin (PDB 1AI0) and mapped onto the structure in PyMOL.</li>
-          </ul>
-          <h4>Limits I note in the paper</h4>
-          <p>Structural classes come from sequence cysteine patterns and AlphaFold3 predictions, not experimental disulfide mapping, and the dataset inherits the taxonomic biases of public databases.</p>
-        </details>
+      <div class="chips"><span class="chip">Transcriptome mining</span><span class="chip">Disulfide-pattern classification</span><span class="chip">Genome assembly</span><span class="chip">Comparative genomics</span><span class="chip">Venom proteomics</span><span class="chip">Receptor pharmacology</span><span class="chip">Therapeutic design</span></div>
+    </article>
 
-        <div class="chips"><span class="chip">Sequence mining</span><span class="chip">Phylogenetics</span><span class="chip">ESM-2 / UMAP</span><span class="chip">AlphaFold3</span><span class="chip">Coevolution (DCA)</span><span class="chip">HPC</span></div>
-      </div>
+    <!-- 2. Con-Ins G1 -->
+    <article class="proj" id="g1">
+      <h3>Engineering Enhanced-Potency Venom-Derived Insulin</h3>
+      <div class="status"><span>Co-author</span><span>Computational design</span><span>Under review, <em>Nature Chemical Biology</em></span></div>
 
-      <!-- 2. Four-disulfide venom insulins -->
-      <div class="card">
-        <h3>A New Class of Four-Disulfide Venom Insulins</h3>
-        <div class="meta">Companion to the insulin evolution study &middot; Manuscript in preparation</div>
+      <p class="result">Two engineered variants reached the potency range of human insulin, and the Con-Ins G1 variant is now in preclinical pig trials.</p>
 
-        <h4>Background</h4>
-        <p>Human insulin has three disulfide bonds. Insulins with a fourth bond are attractive because the extra bond could make a more stable molecule, and they exist both in nature and as synthetic constructs. But every four-disulfide insulin reported so far, natural or engineered, has failed to activate the human insulin receptor in a meaningful way.</p>
+      <h4>Background</h4>
+      <p>Venom insulins such as Con-Ins G1 from cone snails are monomeric and fast, which is valuable for a mealtime insulin, but their activity on the human insulin receptor is lower than human insulin's, about 10-fold weaker for this one.</p>
 
-        <h4>What I did</h4>
-        <p>I mined venom-gland transcriptomes, identified 270+ distinct venom insulins, and clustered them by predicted disulfide connectivity using the cysteine-pattern approach from the evolution study. This singled out a rare class of four-disulfide insulins found in only three related cone snail species, including <em>Conus rolani</em>. That computational result is why <em>C. rolani</em> was chosen for full experimental follow-up.</p>
+      <h4>What I did</h4>
+      <p>I contributed computational, structure-guided design of mutations to raise the potency of the venom insulin on the human receptor without losing its monomeric character.</p>
 
-        <h4>Key results</h4>
+      <figure class="projfig">
+        <svg class="fig-svg anim" viewBox="0 0 640 262" role="img" aria-label="An engineered venom insulin is injected into a pig, and blood glucose falls, then recovers.">
+        <g class="pig">
+        <path class="pig-far" d="M180,164 L180,193 M152,166 L152,193"/>
+        <path class="pig-body" d="M100,124 C98,104 120,94 150,94 C176,94 194,98 206,104 C212,96 224,92 236,98 C246,103 250,110 251,117 L266,117 C276,118 277,133 267,135 L251,137 C247,143 236,150 222,152 C213,153 208,156 205,161 C204,174 204,186 204,196 L191,196 C191,184 190,172 187,162 C172,168 152,169 141,166 C140,178 140,188 140,196 L127,196 C127,184 126,173 123,163 C110,158 100,144 100,124 Z"/>
+        <path class="pig-ear" d="M204,104 L213,78 L228,98 Z"/>
+        <path class="pig-l" d="M100,126 c-12,-8 -22,3 -13,11 c8,6 16,-1 9,-8"/>
+        <circle class="pig-f" cx="231" cy="113" r="2.3"/>
+        <circle class="pig-f" cx="269" cy="122" r="1.6"/>
+        <circle class="pig-f" cx="269" cy="130" r="1.6"/>
+        <path class="pig-l" d="M250,141 c-5,3 -11,4 -16,3"/>
+        </g>
+        <g class="syr">
+        <line class="syr-l" x1="135" y1="4" x2="167" y2="4"/>
+        <rect class="plunger" x="143" y="4" width="16" height="11" rx="1.5"/>
+        <rect class="syr-l" x="139" y="12" width="24" height="42" rx="2"/>
+        <line class="syr-l" x1="151" y1="54" x2="151" y2="86"/>
+        </g>
+        <circle class="drop" cx="151" cy="90" r="3.6"/>
+        <circle class="ripple" cx="151" cy="120" r="6"/>
+        <text class="gnote" x="170.0" y="232.0" text-anchor="middle">preclinical pig trial</text>
+        <line class="axis" x1="372.0" y1="64.0" x2="372.0" y2="180.0"/>
+        <line class="axis" x1="372.0" y1="180.0" x2="590.0" y2="180.0"/>
+        <path class="gluc" d="M374,86 L430,86 C458,86 468,148 502,154 C534,160 548,140 584,136"/>
+        <line class="tick" x1="430.0" y1="74.0" x2="430.0" y2="180.0"/>
+        <text class="gnote" x="430.0" y="68.0" text-anchor="middle">dose</text>
+        <text class="gnote" x="362.0" y="90.0" text-anchor="end">glucose</text>
+        <text class="gnote" x="481.0" y="202.0" text-anchor="middle">time after injection</text>
+        </svg>
+        <figcaption class="fig-note"><strong>Fig. 2 |</strong> The optimized variant dosed in a pig, and what follows: blood glucose drops after the injection, then recovers. Preclinical pig trials are where a mealtime insulin has to prove itself.</figcaption>
+      </figure>
+
+      <h4>Key results</h4>
+      <ul>
+        <li>15 structure-guided mutants were designed. Ten improved receptor binding, and five came close to human insulin potency, with <span class="hl">more than a 5-fold improvement</span> over the starting peptide.</li>
+        <li>Further optimization of the top candidates produced <span class="hl">two variants in the human-insulin potency range</span>. They were produced at scale and <span class="hl">advanced to preclinical trials in pigs</span>.</li>
+      </ul>
+
+      <div class="chips"><span class="chip">Structure-guided design</span><span class="chip">AlphaFold</span><span class="chip">Receptor binding</span><span class="chip">Preclinical translation</span></div>
+    </article>
+
+    <!-- 3. GPCR AI -->
+    <article class="proj" id="gpcr">
+      <h3>Multimodal Deep Learning for Peptide-Receptor Interaction Prediction</h3>
+      <div class="status"><span>First author</span><span>In progress</span><span>Targeted for <em>Bioinformatics</em> (Oxford)</span></div>
+
+      <p class="result">One model that assigns receptors to peptides nobody has characterized, trained on 131,000 known pairs across GPCRs, ion channels and insulin receptors.</p>
+
+      <h4>Background</h4>
+      <p>Many peptides, especially from animal venoms, have no known target. This "dark" peptidome holds thousands of potential ligands for GPCRs, ion channels and other receptors, but experimental screening cannot keep up. A model that predicts which receptor a peptide binds could prioritize what to synthesize and test.</p>
+
+      <h4>What I did</h4>
+      <p>I developed a general-purpose deep learning model that predicts receptor binding for uncharacterized peptides, with GPCRs as the main target class. It is trained on about 131,000 known peptide-receptor pairs plus up to 1.5 million negatives, covering GPCRs, ion channels and insulin receptors across many species. Venom peptides serve as the hard benchmark, not the only use.</p>
+
+      <figure class="projfig">
+        <svg class="fig-svg" viewBox="0 0 640 520" role="img" aria-label="For peptide and receptor alike, a protein language model turns the sequence into an embedding matrix whose columns become the node features of a structure graph. Cross-attention between the two towers produces a binding score.">
+        <text class="glabel" x="152.0" y="22.0" text-anchor="middle">peptide</text>
+        <text class="seq" x="69.5" y="44.0" text-anchor="middle">G</text>
+        <text class="seq" x="80.5" y="44.0" text-anchor="middle">C</text>
+        <text class="seq" x="91.5" y="44.0" text-anchor="middle">C</text>
+        <text class="seq" x="102.5" y="44.0" text-anchor="middle">S</text>
+        <text class="seq" x="113.5" y="44.0" text-anchor="middle">D</text>
+        <text class="seq" x="124.5" y="44.0" text-anchor="middle">P</text>
+        <text class="seq" x="135.5" y="44.0" text-anchor="middle">R</text>
+        <text class="seq" x="146.5" y="44.0" text-anchor="middle">C</text>
+        <text class="seq" x="157.5" y="44.0" text-anchor="middle">N</text>
+        <text class="seq" x="168.5" y="44.0" text-anchor="middle">Y</text>
+        <text class="seq" x="179.5" y="44.0" text-anchor="middle">D</text>
+        <text class="seq" x="190.5" y="44.0" text-anchor="middle">H</text>
+        <text class="seq" x="201.5" y="44.0" text-anchor="middle">P</text>
+        <text class="seq" x="212.5" y="44.0" text-anchor="middle">E</text>
+        <text class="seq" x="223.5" y="44.0" text-anchor="middle">I</text>
+        <text class="seq" x="234.5" y="44.0" text-anchor="middle">C</text>
+        <path class="feed" d="M152,52 L152,62"/>
+        <rect class="band" x="64.0" y="64" width="176" height="22" rx="3"/>
+        <text class="bandlab" x="152.0" y="79.0" text-anchor="middle">protein language model</text>
+        <path class="feed" d="M152,86 L152,98"/>
+        <rect class="cell" x="86.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="97.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="108.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="119.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="130.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="141.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="152.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="163.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="174.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="185.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="196.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="207.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="86.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="97.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="108.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="119.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="130.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="141.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="152.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="163.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="174.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="185.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="196.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="207.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="86.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="97.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="108.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="119.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="130.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="141.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="152.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="163.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="174.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="185.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="196.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="207.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="86.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="97.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="108.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="119.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="130.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="141.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="152.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="163.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="174.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="185.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="196.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="207.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="86.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="97.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="108.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="119.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="130.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="141.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="152.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="163.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="174.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="185.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="196.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="207.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="86.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="97.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="108.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="119.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="130.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="141.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="152.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="163.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="174.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="185.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="196.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="207.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="colhl" x="108.0" y="100.0" width="11.0" height="54.0"/>
+        <rect class="colhl" x="152.0" y="100.0" width="11.0" height="54.0"/>
+        <rect class="colhl" x="185.0" y="100.0" width="11.0" height="54.0"/>
+        <text class="gnote" x="152.0" y="170.0" text-anchor="middle">one column per residue</text>
+        <line class="edge" x1="118.0" y1="214.0" x2="146.0" y2="200.0"/>
+        <line class="edge" x1="146.0" y1="200.0" x2="174.0" y2="216.0"/>
+        <line class="edge" x1="174.0" y1="216.0" x2="182.0" y2="244.0"/>
+        <line class="edge" x1="182.0" y1="244.0" x2="154.0" y2="260.0"/>
+        <line class="edge" x1="154.0" y1="260.0" x2="124.0" y2="248.0"/>
+        <line class="edge" x1="124.0" y1="248.0" x2="118.0" y2="214.0"/>
+        <line class="edge" x1="146.0" y1="200.0" x2="154.0" y2="260.0"/>
+        <line class="edge" x1="174.0" y1="216.0" x2="124.0" y2="248.0"/>
+        <circle class="node-hl" cx="118.0" cy="214.0" r="5"/>
+        <circle class="node-hl" cx="146.0" cy="200.0" r="5"/>
+        <circle class="node-hl" cx="174.0" cy="216.0" r="5"/>
+        <circle class="node" cx="182.0" cy="244.0" r="5"/>
+        <circle class="node" cx="154.0" cy="260.0" r="5"/>
+        <circle class="node" cx="124.0" cy="248.0" r="5"/>
+        <path class="dash" d="M113.5,156.0 C113.5,178.0 118.0,188.0 118.0,208.0"/>
+        <path class="dash" d="M157.5,156.0 C157.5,178.0 146.0,174.0 146.0,194.0"/>
+        <path class="dash" d="M190.5,156.0 C190.5,178.0 174.0,190.0 174.0,210.0"/>
+        <text class="gnote" x="152.0" y="322.0" text-anchor="middle">structure graph</text>
+        <text class="hlnote" x="152.0" y="188.0" text-anchor="middle">each column is a node feature</text>
+        <text class="glabel" x="488.0" y="22.0" text-anchor="middle">receptor</text>
+        <text class="seq" x="400.0" y="44.0" text-anchor="middle">N</text>
+        <text class="seq" x="411.0" y="44.0" text-anchor="middle">V</text>
+        <text class="seq" x="422.0" y="44.0" text-anchor="middle">S</text>
+        <text class="seq" x="433.0" y="44.0" text-anchor="middle">L</text>
+        <text class="seq" x="444.0" y="44.0" text-anchor="middle">A</text>
+        <text class="seq" x="455.0" y="44.0" text-anchor="middle">D</text>
+        <text class="seq" x="466.0" y="44.0" text-anchor="middle">L</text>
+        <text class="seq" x="477.0" y="44.0" text-anchor="middle">L</text>
+        <text class="seq" x="488.0" y="44.0" text-anchor="middle">F</text>
+        <text class="seq" x="499.0" y="44.0" text-anchor="middle">L</text>
+        <text class="seq" x="510.0" y="44.0" text-anchor="middle">L</text>
+        <text class="seq" x="521.0" y="44.0" text-anchor="middle">T</text>
+        <text class="seq" x="532.0" y="44.0" text-anchor="middle">L</text>
+        <text class="seq" x="543.0" y="44.0" text-anchor="middle">P</text>
+        <text class="seq" x="554.0" y="44.0" text-anchor="middle">F</text>
+        <text class="seq" x="565.0" y="44.0" text-anchor="middle">W</text>
+        <text class="seq" x="576.0" y="44.0" text-anchor="middle">A</text>
+        <path class="feed" d="M488,52 L488,62"/>
+        <rect class="band" x="400.0" y="64" width="176" height="22" rx="3"/>
+        <text class="bandlab" x="488.0" y="79.0" text-anchor="middle">protein language model</text>
+        <path class="feed" d="M488,86 L488,98"/>
+        <rect class="cell" x="422.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="433.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="444.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="455.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="466.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="477.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="488.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="499.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="510.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="521.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="532.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="543.0" y="100.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="422.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="433.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="444.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="455.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="466.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="477.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="488.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="499.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="510.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="521.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="532.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="543.0" y="109.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="422.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="433.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="444.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="455.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="466.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="477.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="488.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="499.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="510.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="521.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="532.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="543.0" y="118.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="422.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="433.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="444.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="455.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="466.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="477.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="488.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="499.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="510.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="521.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="532.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="543.0" y="127.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="422.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="433.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="444.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="455.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="466.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="477.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="488.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="499.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="510.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="521.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="532.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="543.0" y="136.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="422.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="433.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="444.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="455.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="466.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="477.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="488.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="499.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="510.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="521.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="532.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="cell" x="543.0" y="145.0" width="11.0" height="9.0"/>
+        <rect class="colhl" x="444.0" y="100.0" width="11.0" height="54.0"/>
+        <rect class="colhl" x="488.0" y="100.0" width="11.0" height="54.0"/>
+        <rect class="colhl" x="521.0" y="100.0" width="11.0" height="54.0"/>
+        <text class="gnote" x="488.0" y="170.0" text-anchor="middle">one column per residue</text>
+        <line class="edge" x1="450.0" y1="212.0" x2="476.0" y2="200.0"/>
+        <line class="edge" x1="476.0" y1="200.0" x2="502.0" y2="212.0"/>
+        <line class="edge" x1="502.0" y1="212.0" x2="524.0" y2="228.0"/>
+        <line class="edge" x1="524.0" y1="228.0" x2="512.0" y2="254.0"/>
+        <line class="edge" x1="512.0" y1="254.0" x2="486.0" y2="262.0"/>
+        <line class="edge" x1="486.0" y1="262.0" x2="462.0" y2="252.0"/>
+        <line class="edge" x1="462.0" y1="252.0" x2="444.0" y2="236.0"/>
+        <line class="edge" x1="444.0" y1="236.0" x2="450.0" y2="212.0"/>
+        <line class="edge" x1="476.0" y1="200.0" x2="462.0" y2="252.0"/>
+        <line class="edge" x1="502.0" y1="212.0" x2="486.0" y2="262.0"/>
+        <circle class="node-hl" cx="450.0" cy="212.0" r="5"/>
+        <circle class="node-hl" cx="476.0" cy="200.0" r="5"/>
+        <circle class="node-hl" cx="502.0" cy="212.0" r="5"/>
+        <circle class="node" cx="524.0" cy="228.0" r="5"/>
+        <circle class="node" cx="512.0" cy="254.0" r="5"/>
+        <circle class="node" cx="486.0" cy="262.0" r="5"/>
+        <circle class="node" cx="462.0" cy="252.0" r="5"/>
+        <circle class="node" cx="444.0" cy="236.0" r="5"/>
+        <path class="dash" d="M449.5,156.0 C449.5,178.0 450.0,186.0 450.0,206.0"/>
+        <path class="dash" d="M493.5,156.0 C493.5,178.0 476.0,174.0 476.0,194.0"/>
+        <path class="dash" d="M526.5,156.0 C526.5,178.0 502.0,186.0 502.0,206.0"/>
+        <text class="gnote" x="488.0" y="322.0" text-anchor="middle">structure graph</text>
+        <path class="feed" d="M152,340 C152,360 244,344 258,360"/>
+        <path class="feed" d="M488,340 C488,360 396,344 382,360"/>
+        <text class="glabel" x="320.0" y="356.0" text-anchor="middle">cross-attention</text>
+        <g class="attn">
+        <line x1="268.0" y1="372.0" x2="372.0" y2="372.0" stroke-width="0.95"/>
+        <line x1="268.0" y1="372.0" x2="372.0" y2="392.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="372.0" x2="372.0" y2="412.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="372.0" x2="372.0" y2="432.0" stroke-width="0.95"/>
+        <line x1="268.0" y1="372.0" x2="372.0" y2="452.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="392.0" x2="372.0" y2="372.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="392.0" x2="372.0" y2="392.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="392.0" x2="372.0" y2="412.0" stroke-width="0.95"/>
+        <line x1="268.0" y1="392.0" x2="372.0" y2="432.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="392.0" x2="372.0" y2="452.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="412.0" x2="372.0" y2="372.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="412.0" x2="372.0" y2="392.0" stroke-width="0.95"/>
+        <line x1="268.0" y1="412.0" x2="372.0" y2="412.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="412.0" x2="372.0" y2="432.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="412.0" x2="372.0" y2="452.0" stroke-width="0.95"/>
+        <line x1="268.0" y1="432.0" x2="372.0" y2="372.0" stroke-width="0.95"/>
+        <line x1="268.0" y1="432.0" x2="372.0" y2="392.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="432.0" x2="372.0" y2="412.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="432.0" x2="372.0" y2="432.0" stroke-width="0.95"/>
+        <line x1="268.0" y1="432.0" x2="372.0" y2="452.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="452.0" x2="372.0" y2="372.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="452.0" x2="372.0" y2="392.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="452.0" x2="372.0" y2="412.0" stroke-width="0.95"/>
+        <line x1="268.0" y1="452.0" x2="372.0" y2="432.0" stroke-width="0.35"/>
+        <line x1="268.0" y1="452.0" x2="372.0" y2="452.0" stroke-width="0.35"/>
+        </g>
+        <rect class="tok" x="260.5" y="368.2" width="7.5" height="7.5"/>
+        <rect class="tok" x="372.0" y="368.2" width="7.5" height="7.5"/>
+        <rect class="tok" x="260.5" y="388.2" width="7.5" height="7.5"/>
+        <rect class="tok" x="372.0" y="388.2" width="7.5" height="7.5"/>
+        <rect class="tok" x="260.5" y="408.2" width="7.5" height="7.5"/>
+        <rect class="tok" x="372.0" y="408.2" width="7.5" height="7.5"/>
+        <rect class="tok" x="260.5" y="428.2" width="7.5" height="7.5"/>
+        <rect class="tok" x="372.0" y="428.2" width="7.5" height="7.5"/>
+        <rect class="tok" x="260.5" y="448.2" width="7.5" height="7.5"/>
+        <rect class="tok" x="372.0" y="448.2" width="7.5" height="7.5"/>
+        <path class="feed" d="M264,464 C264,478 312,486 316,492"/>
+        <path class="feed" d="M376,464 C376,478 328,486 324,492"/>
+        <circle class="score" cx="320" cy="492" r="5"/>
+        <text class="gnote" x="320.0" y="515.0" text-anchor="middle">binding score</text>
+        </svg>
+        <figcaption class="fig-note"><strong>Fig. 3 |</strong> A protein language model reads each sequence and returns an embedding matrix, one column per residue. Those columns become the node features of the structure graph, so the graph carries what the language model learned rather than raw amino-acid identity. Cross-attention then lets every peptide token look at every receptor token before the model commits to a score.</figcaption>
+      </figure>
+
+      <h4>Key results</h4>
+      <ul>
+        <li>The architecture combines <span class="hl">protein language model embeddings with a graph neural network, fused by transformer cross-attention</span> between the peptide and receptor towers.</li>
+        <li>The data are split by peptide homology, so performance reflects generalization to peptides unlike anything seen in training.</li>
+        <li>The model is applied to the unannotated venom peptidome across hundreds of species, and top-ranked predictions are prioritized for synthesis and experimental validation.</li>
+      </ul>
+
+      <details>
+        <summary>Technical details</summary>
         <ul>
-          <li><strong>Real and expressed.</strong> Mass spectrometry of the venom itself showed these insulins are produced as mature secreted peptides, and confirmed the predicted post-translational modifications.</li>
-          <li><strong>Why so many insulins.</strong> A whole-genome sequence of <em>C. rolani</em> and comparative genomics point to exon shuffling between insulin gene copies as the likely source of the unusually large repertoire.</li>
-          <li><strong>It works on the human receptor.</strong> The more potent of the two natural variants, chemically synthesized, activates the human insulin receptor at about 15-fold lower potency than human insulin. This is the first four-disulfide insulin to show meaningful activity.</li>
-          <li><strong>Structure.</strong> A cryo-EM structure confirmed the predicted four-disulfide fold and showed the peptide engaging the insulin receptor productively.</li>
-          <li><strong>Biophysics.</strong> The four-disulfide insulins are highly soluble, monomeric and very stable, which points toward stable insulin designs.</li>
+          <li>Peptide and receptor towers use embeddings from pretrained protein language models (ESM-2, ESM-C, ESM3) as frozen feature extractors, combined with structural information and graph neural network features.</li>
+          <li>The current model is a two-tower design: protein language model representations on each side, graph neural network layers over the structural graph, and transformer cross-attention between the towers. Training on this architecture is under way, so I am not reporting benchmark numbers yet.</li>
+          <li>Because the data pair peptides with receptors, I partitioned on the peptide side (CD-HIT, GraphPart), since novel peptides are the real goal and the receptor set is small and closed.</li>
+          <li>Structure-prediction workflows (AlphaFold-Multimer, ESMFold) run on multi-GPU HPC nodes to model peptide-receptor complexes, scaling toward 130,000 pairs.</li>
+          <li>Implemented in PyTorch on the University of Utah's CHPC cluster.</li>
         </ul>
+      </details>
 
-        <details>
-          <summary>Technical details</summary>
-          <ul>
-            <li>Classification: signal peptides trimmed, cysteines mapped to multiple-alignment columns and grouped by identical connectivity, then representatives inspected manually.</li>
-            <li>Validation across levels: mass spectrometry of native venom, genome assembly and comparative genomics, solid-phase synthesis of both natural variants, receptor activation assays, and cryo-EM.</li>
-            <li>The work extends the 12-class framework in the evolution study to a venomous lineage.</li>
-          </ul>
-        </details>
+      <div class="chips"><span class="chip">PyTorch</span><span class="chip">Protein language models</span><span class="chip">Graph neural networks</span><span class="chip">Cross-attention</span><span class="chip">GPCRs</span><span class="chip">HPC</span></div>
+    </article>
 
-        <div class="chips"><span class="chip">Transcriptome mining</span><span class="chip">Disulfide-pattern classification</span><span class="chip">Comparative genomics</span><span class="chip">Mass spectrometry</span><span class="chip">Cryo-EM</span></div>
-      </div>
+    <!-- 4. MBE -->
+    <article class="proj" id="mbe">
+      <h3>The Origin and Diversity of Insulin Sequences and Structures in Nature</h3>
+      <div class="status"><span>First author</span><span>Under review, <em>Molecular Biology and Evolution</em></span><span><a href="https://doi.org/10.64898/2026.11.16.767061">Preprint</a></span></div>
 
-      <!-- 3. Fast-acting analogs -->
-      <div class="card">
-        <h3>Computational Design of Fast-Acting Human Insulin Analogs</h3>
-        <div class="meta">First author &middot; Characterization in progress &middot; Supported by an NIH T32 training grant in computational approaches to diabetes research</div>
+      <p class="result">A new way to classify insulin structures, by encoding cysteine patterns from a family-wide alignment, which resolves 7,020 sequences into 12 structural classes and overturns a long-standing sponge insulin claim.</p>
 
-        <h4>Background</h4>
-        <p>Natural insulins differ in how they oligomerize, bind and release the receptor. Porcine insulin differs from human by one residue yet oligomerizes less. Chicken insulin binds the human receptor with about twofold higher affinity, mainly through slower dissociation. Cone snail insulins are intrinsically monomeric and act within seconds as predatory toxins. Nature has repeatedly found different ways to tune insulin, which makes that diversity a library of design templates.</p>
+      <h4>Background</h4>
+      <p>Insulin belongs to an ancient superfamily of peptide hormones that includes insulin-like peptides (ILPs), insulin-like growth factors (IGFs) and relaxins. They regulate growth, metabolism, development and reproduction across animals. Where the insulin signaling system first arose, and how far its structural diversity extends, were still open questions, especially in invertebrates. That diversity also matters for medicine, because natural variants such as guinea pig, chicken, cone snail and viral insulins have already inspired therapeutic analogs.</p>
 
-        <h4>What I did</h4>
-        <p>I mined venom transcriptomes from more than 300 species for fast-acting insulin architectures and combined them with the evolutionary dataset from the MBE study. That analysis pointed to a unifying principle behind rapid receptor engagement in nature. I then used the principle to design 4 human insulin analogs engineered for accelerated receptor dissociation.</p>
+      <h4>What I did</h4>
+      <p>I built the most comprehensive survey of the insulin superfamily to date. Starting from 243 validated seed sequences, I mined public databases and curated a final dataset of <span class="hl">7,020 insulin-family sequences</span>. I then used it to trace the evolutionary history of insulin signaling, classify the structural diversity of the family, and map the residue-level constraints that hold the insulin fold together. The methodological core is <span class="hl">a cysteine-pattern encoding</span>: each sequence is reduced to where its cysteines fall in a family-wide alignment, and those binary patterns are clustered, so peptides are grouped by the disulfide architecture they can form rather than by sequence similarity.</p>
 
-        <h4>Key results</h4>
+      <figure class="projfig">
+        <svg class="fig-svg wide" viewBox="0 0 760 210" role="img" aria-label="Four steps: insulin-family sequences, a whole-family alignment, each cysteine position encoded as a binary vector, and the vectors clustered into structural classes.">
+        <text class="glabel" x="86.0" y="22.0" text-anchor="middle">sequences</text>
+        <path class="arrowline" d="M174,104 L196,104"/>
+        <path class="arrowhead" d="M196,100 L202,104 L196,108 Z"/>
+        <text class="glabel" x="278.0" y="22.0" text-anchor="middle">alignment</text>
+        <path class="arrowline" d="M366,104 L388,104"/>
+        <path class="arrowhead" d="M388,100 L394,104 L388,108 Z"/>
+        <text class="glabel" x="470.0" y="22.0" text-anchor="middle">cysteine encoding</text>
+        <path class="arrowline" d="M558,104 L580,104"/>
+        <path class="arrowhead" d="M580,100 L586,104 L580,108 Z"/>
+        <text class="glabel" x="662.0" y="22.0" text-anchor="middle">structural classes</text>
+        <text class="gnote" x="18.0" y="59.0" text-anchor="start">S1</text>
+        <text class="seq" x="44.0" y="59.0" text-anchor="middle">A</text>
+        <text class="cys" x="57.0" y="59.0" text-anchor="middle">C</text>
+        <text class="seq" x="70.0" y="59.0" text-anchor="middle">D</text>
+        <text class="seq" x="83.0" y="59.0" text-anchor="middle">F</text>
+        <text class="cys" x="96.0" y="59.0" text-anchor="middle">C</text>
+        <text class="seq" x="109.0" y="59.0" text-anchor="middle">G</text>
+        <text class="seq" x="122.0" y="59.0" text-anchor="middle">K</text>
+        <text class="cys" x="135.0" y="59.0" text-anchor="middle">C</text>
+        <text class="gnote" x="18.0" y="83.0" text-anchor="start">S2</text>
+        <text class="seq" x="44.0" y="83.0" text-anchor="middle">T</text>
+        <text class="cys" x="57.0" y="83.0" text-anchor="middle">C</text>
+        <text class="seq" x="70.0" y="83.0" text-anchor="middle">E</text>
+        <text class="seq" x="83.0" y="83.0" text-anchor="middle">G</text>
+        <text class="cys" x="96.0" y="83.0" text-anchor="middle">C</text>
+        <text class="seq" x="109.0" y="83.0" text-anchor="middle">K</text>
+        <text class="seq" x="122.0" y="83.0" text-anchor="middle">R</text>
+        <text class="cys" x="135.0" y="83.0" text-anchor="middle">C</text>
+        <text class="gnote" x="18.0" y="107.0" text-anchor="start">S3</text>
+        <text class="seq" x="44.0" y="107.0" text-anchor="middle">A</text>
+        <text class="seq" x="57.0" y="107.0" text-anchor="middle">D</text>
+        <text class="seq" x="70.0" y="107.0" text-anchor="middle">F</text>
+        <text class="cys" x="83.0" y="107.0" text-anchor="middle">C</text>
+        <text class="seq" x="96.0" y="107.0" text-anchor="middle">G</text>
+        <text class="seq" x="109.0" y="107.0" text-anchor="middle">K</text>
+        <text class="seq" x="122.0" y="107.0" text-anchor="middle">L</text>
+        <text class="cys" x="135.0" y="107.0" text-anchor="middle">C</text>
+        <text class="gnote" x="18.0" y="131.0" text-anchor="start">S4</text>
+        <text class="seq" x="44.0" y="131.0" text-anchor="middle">N</text>
+        <text class="cys" x="57.0" y="131.0" text-anchor="middle">C</text>
+        <text class="seq" x="70.0" y="131.0" text-anchor="middle">Q</text>
+        <text class="seq" x="83.0" y="131.0" text-anchor="middle">G</text>
+        <text class="seq" x="96.0" y="131.0" text-anchor="middle">A</text>
+        <text class="seq" x="109.0" y="131.0" text-anchor="middle">R</text>
+        <text class="cys" x="122.0" y="131.0" text-anchor="middle">C</text>
+        <text class="gnote" x="210.0" y="59.0" text-anchor="start">S1</text>
+        <text class="seq" x="236.0" y="59.0" text-anchor="middle">A</text>
+        <text class="cys" x="249.0" y="59.0" text-anchor="middle">C</text>
+        <text class="gap" x="262.0" y="59.0" text-anchor="middle">-</text>
+        <text class="seq" x="275.0" y="59.0" text-anchor="middle">D</text>
+        <text class="seq" x="288.0" y="59.0" text-anchor="middle">F</text>
+        <text class="cys" x="301.0" y="59.0" text-anchor="middle">C</text>
+        <text class="seq" x="314.0" y="59.0" text-anchor="middle">G</text>
+        <text class="seq" x="327.0" y="59.0" text-anchor="middle">K</text>
+        <text class="gap" x="340.0" y="59.0" text-anchor="middle">-</text>
+        <text class="cys" x="353.0" y="59.0" text-anchor="middle">C</text>
+        <text class="gnote" x="210.0" y="83.0" text-anchor="start">S2</text>
+        <text class="seq" x="236.0" y="83.0" text-anchor="middle">T</text>
+        <text class="cys" x="249.0" y="83.0" text-anchor="middle">C</text>
+        <text class="seq" x="262.0" y="83.0" text-anchor="middle">E</text>
+        <text class="seq" x="275.0" y="83.0" text-anchor="middle">G</text>
+        <text class="gap" x="288.0" y="83.0" text-anchor="middle">-</text>
+        <text class="cys" x="301.0" y="83.0" text-anchor="middle">C</text>
+        <text class="seq" x="314.0" y="83.0" text-anchor="middle">K</text>
+        <text class="seq" x="327.0" y="83.0" text-anchor="middle">R</text>
+        <text class="gap" x="340.0" y="83.0" text-anchor="middle">-</text>
+        <text class="cys" x="353.0" y="83.0" text-anchor="middle">C</text>
+        <text class="gnote" x="210.0" y="107.0" text-anchor="start">S3</text>
+        <text class="seq" x="236.0" y="107.0" text-anchor="middle">A</text>
+        <text class="gap" x="249.0" y="107.0" text-anchor="middle">-</text>
+        <text class="seq" x="262.0" y="107.0" text-anchor="middle">D</text>
+        <text class="seq" x="275.0" y="107.0" text-anchor="middle">F</text>
+        <text class="cys" x="288.0" y="107.0" text-anchor="middle">C</text>
+        <text class="seq" x="301.0" y="107.0" text-anchor="middle">G</text>
+        <text class="seq" x="314.0" y="107.0" text-anchor="middle">K</text>
+        <text class="seq" x="327.0" y="107.0" text-anchor="middle">L</text>
+        <text class="gap" x="340.0" y="107.0" text-anchor="middle">-</text>
+        <text class="cys" x="353.0" y="107.0" text-anchor="middle">C</text>
+        <text class="gnote" x="210.0" y="131.0" text-anchor="start">S4</text>
+        <text class="seq" x="236.0" y="131.0" text-anchor="middle">N</text>
+        <text class="cys" x="249.0" y="131.0" text-anchor="middle">C</text>
+        <text class="gap" x="262.0" y="131.0" text-anchor="middle">-</text>
+        <text class="seq" x="275.0" y="131.0" text-anchor="middle">Q</text>
+        <text class="seq" x="288.0" y="131.0" text-anchor="middle">G</text>
+        <text class="gap" x="301.0" y="131.0" text-anchor="middle">-</text>
+        <text class="seq" x="314.0" y="131.0" text-anchor="middle">A</text>
+        <text class="seq" x="327.0" y="131.0" text-anchor="middle">R</text>
+        <text class="gap" x="340.0" y="131.0" text-anchor="middle">-</text>
+        <text class="cys" x="353.0" y="131.0" text-anchor="middle">C</text>
+        <text class="gnote" x="402.0" y="59.0" text-anchor="start">S1</text>
+        <text class="bit0" x="428.0" y="59.0" text-anchor="middle">0</text>
+        <text class="bit1" x="440.5" y="59.0" text-anchor="middle">1</text>
+        <text class="bit0" x="453.0" y="59.0" text-anchor="middle">0</text>
+        <text class="bit0" x="465.5" y="59.0" text-anchor="middle">0</text>
+        <text class="bit0" x="478.0" y="59.0" text-anchor="middle">0</text>
+        <text class="bit1" x="490.5" y="59.0" text-anchor="middle">1</text>
+        <text class="bit0" x="503.0" y="59.0" text-anchor="middle">0</text>
+        <text class="bit0" x="515.5" y="59.0" text-anchor="middle">0</text>
+        <text class="bit0" x="528.0" y="59.0" text-anchor="middle">0</text>
+        <text class="bit1" x="540.5" y="59.0" text-anchor="middle">1</text>
+        <text class="gnote" x="402.0" y="83.0" text-anchor="start">S2</text>
+        <text class="bit0" x="428.0" y="83.0" text-anchor="middle">0</text>
+        <text class="bit1" x="440.5" y="83.0" text-anchor="middle">1</text>
+        <text class="bit0" x="453.0" y="83.0" text-anchor="middle">0</text>
+        <text class="bit0" x="465.5" y="83.0" text-anchor="middle">0</text>
+        <text class="bit0" x="478.0" y="83.0" text-anchor="middle">0</text>
+        <text class="bit1" x="490.5" y="83.0" text-anchor="middle">1</text>
+        <text class="bit0" x="503.0" y="83.0" text-anchor="middle">0</text>
+        <text class="bit0" x="515.5" y="83.0" text-anchor="middle">0</text>
+        <text class="bit0" x="528.0" y="83.0" text-anchor="middle">0</text>
+        <text class="bit1" x="540.5" y="83.0" text-anchor="middle">1</text>
+        <text class="gnote" x="402.0" y="107.0" text-anchor="start">S3</text>
+        <text class="bit0" x="428.0" y="107.0" text-anchor="middle">0</text>
+        <text class="bit0" x="440.5" y="107.0" text-anchor="middle">0</text>
+        <text class="bit0" x="453.0" y="107.0" text-anchor="middle">0</text>
+        <text class="bit0" x="465.5" y="107.0" text-anchor="middle">0</text>
+        <text class="bit1" x="478.0" y="107.0" text-anchor="middle">1</text>
+        <text class="bit0" x="490.5" y="107.0" text-anchor="middle">0</text>
+        <text class="bit0" x="503.0" y="107.0" text-anchor="middle">0</text>
+        <text class="bit0" x="515.5" y="107.0" text-anchor="middle">0</text>
+        <text class="bit0" x="528.0" y="107.0" text-anchor="middle">0</text>
+        <text class="bit1" x="540.5" y="107.0" text-anchor="middle">1</text>
+        <text class="gnote" x="402.0" y="131.0" text-anchor="start">S4</text>
+        <text class="bit0" x="428.0" y="131.0" text-anchor="middle">0</text>
+        <text class="bit1" x="440.5" y="131.0" text-anchor="middle">1</text>
+        <text class="bit0" x="453.0" y="131.0" text-anchor="middle">0</text>
+        <text class="bit0" x="465.5" y="131.0" text-anchor="middle">0</text>
+        <text class="bit0" x="478.0" y="131.0" text-anchor="middle">0</text>
+        <text class="bit0" x="490.5" y="131.0" text-anchor="middle">0</text>
+        <text class="bit0" x="503.0" y="131.0" text-anchor="middle">0</text>
+        <text class="bit0" x="515.5" y="131.0" text-anchor="middle">0</text>
+        <text class="bit0" x="528.0" y="131.0" text-anchor="middle">0</text>
+        <text class="bit1" x="540.5" y="131.0" text-anchor="middle">1</text>
+        <line class="axis" x1="606.0" y1="42.0" x2="606.0" y2="150.0"/>
+        <line class="axis" x1="606.0" y1="150.0" x2="742.0" y2="150.0"/>
+        <circle class="dot-a" cx="641.4" cy="68.3" r="3.6"/>
+        <circle class="dot-a" cx="649.9" cy="66.6" r="3.6"/>
+        <circle class="dot-a" cx="646.9" cy="73.0" r="3.6"/>
+        <circle class="dot-a" cx="634.5" cy="76.2" r="3.6"/>
+        <circle class="dot-a" cx="634.0" cy="74.5" r="3.6"/>
+        <circle class="dot-b" cx="692.8" cy="79.0" r="3.6"/>
+        <circle class="dot-b" cx="702.0" cy="95.2" r="3.6"/>
+        <circle class="dot-b" cx="694.2" cy="81.9" r="3.6"/>
+        <circle class="dot-b" cx="707.3" cy="97.8" r="3.6"/>
+        <circle class="dot-b" cx="706.0" cy="85.7" r="3.6"/>
+        <circle class="dot-c" cx="684.4" cy="120.0" r="3.6"/>
+        <circle class="dot-c" cx="681.3" cy="125.4" r="3.6"/>
+        <circle class="dot-c" cx="662.8" cy="121.6" r="3.6"/>
+        <circle class="dot-c" cx="667.0" cy="137.0" r="3.6"/>
+        <circle class="dot-c" cx="663.7" cy="131.8" r="3.6"/>
+        <text class="gnote" x="674.0" y="170.0" text-anchor="middle">12 classes</text>
+        </svg>
+        <figcaption class="fig-note"><strong>Fig. 4 |</strong> The classification method. Every sequence is aligned family-wide, each alignment column is recorded as cysteine or not, and the resulting binary patterns are clustered. Classes come from disulfide architecture, not from sequence similarity, which is what lets the method group peptides that share no recognizable sequence.</figcaption>
+      </figure>
+
+      <h4>Key results</h4>
+      <ul>
+        <li><strong>Where insulin exists.</strong> Insulin-like peptides occur in every animal lineage except sponges (Porifera) and comb jellies (Ctenophora). The dataset includes 3,969 chordate sequences from 831 species, 2,087 arthropod sequences from 499 species, and 320 nematode sequences from 56 species.</li>
+        <li><strong>A receptor without a ligand in sponges.</strong> Sponges carry genuine insulin receptor homologs. Insulin receptors from <em>Oscarella lobularis</em>, <em>Corticium candelabrum</em> and <em>Sycon ciliatum</em> cluster with the human receptor family, and the first two sit on the same chromosome. Yet a search of 220 sponge species and 1,945 transcriptomes found <span class="hl">no real endogenous ligand</span>. The few hits were scattered across samples and mapped to no genome, which points to contamination.</li>
+        <li><strong>A classic claim overturned.</strong> The one previously reported sponge insulin-like peptide is <span class="hl">a rodent contaminant</span>. It shares over 80% identity with rodent insulins and has since been re-annotated as rodent.</li>
+        <li><strong>Twelve structural classes.</strong> <span class="hl">Classifying peptides by cysteine pattern</span>, which reflects their possible disulfide bonding, gave 12 classes. The canonical Class I and the extra-bond Class II make up 85% of signal-peptide-containing sequences, and 10 of the 12 classes occur only in invertebrates. They include a nematode scaffold, a five-disulfide prawn peptide, a placozoan class with a new cross-link, cnidarian and rotifer classes, and a class with disulfides inside the C-peptide.</li>
+        <li><strong>Independent confirmation.</strong> Maximum-likelihood phylogenetics, CLANS sequence clustering and ESM-2 language-model embeddings each separated protostome from deuterostome sequences and resolved insulin, IGF and relaxin families on their own.</li>
+        <li><strong>Coevolution matches structure.</strong> Direct coupling analysis recovered three coevolving segments (the A-chain helices, the central B-chain helix and the B-chain C-terminus), plus four long-range couplings that line up with the contacts in the human insulin structure.</li>
+        <li><strong>A resource for design.</strong> Classes with extra disulfide bonds are candidate templates for more stable insulin analogs, and the dataset gives later projects a starting point for homology searches.</li>
+      </ul>
+
+      <details>
+        <summary>Technical details</summary>
+        <h4>Sequence mining and curation</h4>
         <ul>
-          <li>Two of the four designed analogs matched native human insulin in potency, the rest stayed close, so speed was gained without giving up activity.</li>
-          <li>The analogs are now going through biochemical and biophysical characterization ahead of preclinical testing.</li>
+          <li>Iterative PSI-BLAST (3 to 5 rounds, E-value 0.005) against NCBI NR for each seed, collecting about 0.5 million hits, which reduced to 18,019 unique sequences.</li>
+          <li>Length filter of 50 to 500 residues, CD-HIT clustering at 95% identity, and an iterative keyword filter on sequence headers with manual review of ambiguous entries.</li>
+          <li>All remaining sequences folded with ESMFold on a single GPU. Structures at both extremes of the file-size distribution were inspected and aligned to the human insulin scaffold, giving 6,969 high-confidence sequences.</li>
+          <li>Phyla missing from the first pass (Placozoa, Phoronida, Xenacoelomorpha, Platyhelminthes, Nemertea) were added by targeted BLASTp and tBLASTn searches of transcriptome assemblies and from the literature, reaching 7,020 sequences.</li>
         </ul>
-
-        <div class="chips"><span class="chip">Venom transcriptomics</span><span class="chip">Evolution-guided design</span><span class="chip">Receptor kinetics</span></div>
-      </div>
-
-      <!-- 4. Schumann -->
-      <div class="card">
-        <h3>Engineering Enhanced-Potency Venom-Derived Insulin</h3>
-        <div class="meta">Co-author &middot; Computational design &middot; Designs advanced to preclinical animal trials</div>
-
-        <h4>Background</h4>
-        <p>Venom insulins such as Con-Ins G1 from cone snails are monomeric and fast, which is valuable for a mealtime insulin, but their activity on the human insulin receptor is lower than human insulin's, about 10-fold weaker for this one.</p>
-
-        <h4>What I did</h4>
-        <p>I contributed computational, structure-guided design of mutations to raise the potency of the venom insulin on the human receptor without losing its monomeric character.</p>
-
-        <h4>Key results</h4>
+        <h4>Sponge analysis</h4>
         <ul>
-          <li>15 structure-guided mutants were designed. Ten improved receptor binding, and five came close to human insulin potency, with more than a 5-fold improvement over the starting peptide.</li>
-          <li>Further optimization of the top candidates produced two variants in the human-insulin potency range. They were produced at scale and advanced to preclinical trials in pigs.</li>
+          <li>Public sponge RNA-seq data from the NCBI SRA (more than 200 species, 1,945 samples) was trimmed with Trimmomatic and translated with Prodigal, giving about 160 million predicted proteins of 50 to 500 residues.</li>
+          <li>Searches combined BLAST, iterative hidden Markov model searches (four rounds) and Foldseek structure-based search. Insulin-like hits appeared in only 64 of 1,945 samples (37 of 220 species) and none mapped to 56 sponge genome assemblies, checked by BLASTp and tBLASTn.</li>
+          <li>For the receptor, 187 candidate sponge insulin receptors with confirmed genomic locations were placed on a phylogeny with all human receptor tyrosine kinases and on a second tree of insulin receptors from every major animal phylum.</li>
         </ul>
-
-        <div class="chips"><span class="chip">Structure-guided design</span><span class="chip">AlphaFold</span><span class="chip">Receptor binding</span><span class="chip">Preclinical translation</span></div>
-      </div>
-
-      <!-- 5. Single chain -->
-      <div class="card">
-        <h3>AI-Guided Design of Single-Chain Insulin Variants</h3>
-        <div class="meta">Co-author &middot; Computational pipeline lead &middot; Experimental validation ongoing</div>
-
-        <h4>Background</h4>
-        <p>Conventional insulin has two chains and has to be kept cold. A stable single-chain insulin would be cheaper to produce and could remove the need for cold-chain storage, which matters most in low-resource settings. Designing one that still activates the receptor is hard.</p>
-
-        <h4>What I did</h4>
-        <p>I designed and built a fully automated computational pipeline that generates, folds, docks and scores single-chain insulin variants at scale, so the best candidates can be picked without manual intervention.</p>
-
-        <details>
-          <summary>Technical details</summary>
-          <ul>
-            <li>Generative design with RFdiffusion, EvoPro and ProteinMPNN, structure prediction with AlphaFold and ESM-2, docking with ZDOCK, and neural network scoring of binding.</li>
-            <li>More than 10,000 variants generated and screened. The top 500 predicted high-affinity candidates went to yeast display validation, using FACS and flow cytometry.</li>
-            <li>Runs on HPC GPU nodes with SLURM workflows.</li>
-            <li>Validation results are still coming in, so I am not reporting outcomes here yet.</li>
-          </ul>
-        </details>
-
-        <div class="chips"><span class="chip">RFdiffusion</span><span class="chip">ProteinMPNN</span><span class="chip">EvoPro</span><span class="chip">AlphaFold</span><span class="chip">ZDOCK</span><span class="chip">Yeast display</span></div>
-      </div>
-
-      <!-- 6. GPCR AI -->
-      <div class="card">
-        <h3>Multimodal Deep Learning for Peptide-Receptor Interaction Prediction</h3>
-        <div class="meta">First author &middot; In progress</div>
-
-        <h4>Background</h4>
-        <p>Many peptides, especially from animal venoms, have no known target. This "dark" peptidome holds thousands of potential ligands for GPCRs, ion channels and other receptors, but experimental screening cannot keep up. A model that predicts which receptor a peptide binds could prioritize what to synthesize and test.</p>
-
-        <h4>What I did</h4>
-        <p>I developed a general-purpose deep learning model that predicts receptor binding for uncharacterized peptides, with GPCRs as the main target class. It is trained on about 131,000 known peptide-receptor pairs plus up to 1.5 million negatives, covering GPCRs, ion channels and insulin receptors across many species. Venom peptides serve as the hard benchmark, not the only use.</p>
-
-        <h4>Key results</h4>
+        <h4>Evolutionary, structural and coevolution analysis</h4>
         <ul>
-          <li>The model reaches above 95% AUROC in benchmarking.</li>
-          <li>The data are split by peptide homology, so the score reflects generalization to peptides unlike anything seen in training.</li>
-          <li>The model is applied to the unannotated venom peptidome across hundreds of species, and top-ranked predictions are prioritized for synthesis and experimental validation.</li>
+          <li>Phylogeny: MAFFT alignment, IQ-TREE2 with ModelFinder, 1,000 ultrafast bootstrap replicates and SH-aLRT support, visualized in iTOL.</li>
+          <li>CLANS all-against-all BLASTp clustering, and ESM-2 mean-pooled embeddings with UMAP and DBSCAN.</li>
+          <li>Structural classes: signal peptides predicted with SignalP 6.0 (including a rescue step for truncated N-termini), each cysteine mapped to its alignment column, identical patterns collapsed, and representatives predicted with AlphaFold3 and checked by pLDDT.</li>
+          <li>Coevolution: EVcouplings direct coupling analysis on the 7,020-sequence alignment (effective sequence number about 2,350), compared with a C-alpha contact map of human insulin (PDB 1AI0) and mapped onto the structure in PyMOL.</li>
         </ul>
+        <h4>Limits I note in the paper</h4>
+        <p>Structural classes come from sequence cysteine patterns and AlphaFold3 predictions, not experimental disulfide mapping, and the dataset inherits the taxonomic biases of public databases.</p>
+      </details>
 
-        <details>
-          <summary>Technical details</summary>
-          <ul>
-            <li>Peptide and receptor towers use embeddings from pretrained protein language models (ESM-2, ESM-C, ESM3) as frozen feature extractors, combined with structural information and graph neural network features.</li>
-            <li>I compared several fusion designs, including early fusion and multi-tower models with cross-attention, with token embeddings pooled to fixed-length vectors.</li>
-            <li>Because the data pair peptides with receptors, I partitioned on the peptide side (CD-HIT, GraphPart), since novel peptides are the real goal and the receptor set is small and closed.</li>
-            <li>Structure-prediction workflows (AlphaFold-Multimer, ESMFold) run on multi-GPU HPC nodes to model peptide-receptor complexes, scaling toward 130,000 pairs.</li>
-            <li>Implemented in PyTorch on the University of Utah's CHPC cluster.</li>
-          </ul>
-        </details>
+      <div class="chips"><span class="chip">Sequence mining</span><span class="chip">Phylogenetics</span><span class="chip">ESM-2 / UMAP</span><span class="chip">AlphaFold3</span><span class="chip">Coevolution (DCA)</span><span class="chip">HPC</span></div>
+    </article>
 
-        <div class="chips"><span class="chip">PyTorch</span><span class="chip">Protein language models</span><span class="chip">Graph neural networks</span><span class="chip">GPCRs</span><span class="chip">HPC</span></div>
-      </div>
+    <!-- 5. Single chain -->
+    <article class="proj" id="single">
+      <h3>AI-Guided Design of Single-Chain Insulin Variants</h3>
+      <div class="status"><span>Pipeline lead</span><span>Design and validation ongoing</span></div>
 
-    </div>
+      <p class="result">A generative design loop that turns a compact single-chain insulin from a sea anemone into a human-compatible scaffold: simpler to manufacture, and stable without a cold chain.</p>
+
+      <h4>Background</h4>
+      <p>Insulin is a lifeline for more than 150 million people, and close to half of those who need it cannot reliably get it. Part of the reason is architectural. Insulin is a two-chain, disulfide-linked peptide that aggregates easily, so making it means recombinant expression, precise disulfide formation and careful folding, and delivering it means an unbroken cold chain. Every one of those steps adds cost and failure modes, and the same fragility is what rules out oral, inhaled and transdermal routes. Nature offers a radically simpler alternative: a compact single-chain insulin from a venomous sea anemone, predicted to be far more stable than the human hormone. Its weakness is activity, which starts low at the human insulin receptor.</p>
+
+      <h4>What I did</h4>
+      <p>I am building <span class="hl">an AI-driven design-build-test loop</span> around that scaffold. The computational half generates variants with ProteinMPNN, predicts their structures, docks them against the human insulin receptor, filters on interface quality and stress-tests survivors with molecular dynamics. The experimental half is a yeast surface display platform that sorts variants against a soluble receptor probe, and a cryo-EM structure of the complex returns the real contact residues to the next round of design.</p>
+
+      <figure class="projfig">
+        <svg class="fig-svg" viewBox="0 0 640 352" role="img" aria-label="Two-chain insulin beside a compact single chain, and the design-build-test loop: generate, fold, dock and filter, yeast display, redesign.">
+        <text class="glabel" x="150.0" y="26.0" text-anchor="middle">two chains, three bonds</text>
+        <rect class="chain-rail" x="104" y="46" width="76" height="9" rx="4.5"/>
+        <rect class="chain-rail" x="92" y="82" width="100" height="9" rx="4.5"/>
+        <path class="ss" d="M120,45 C120,28 144,28 144,45"/>
+        <line class="ss" x1="128" y1="56" x2="126" y2="81"/>
+        <line class="ss" x1="168" y1="56" x2="166" y2="81"/>
+        <path class="arrowline" d="M224,68 L262,68"/>
+        <path class="arrowhead" d="M262,63 L269,68 L262,73 Z"/>
+        <text class="glabel" x="410.0" y="26.0" text-anchor="middle">one compact chain</text>
+        <path class="chain-single" d="M318,86 C318,46 356,40 384,46 C412,52 430,58 452,52 C478,45 498,58 496,78"/>
+        <circle class="cysdot" cx="318" cy="86" r="3.6"/><circle class="cysdot" cx="496" cy="78" r="3.6"/>
+        <path class="ss" d="M352,50 C352,72 392,72 392,54"/>
+        <path class="ss" d="M430,54 C430,76 470,74 472,58"/>
+        <circle class="loopring" cx="320.0" cy="232.0" r="70.0"/>
+        <circle class="node-hl" cx="320.0" cy="162.0" r="6"/>
+        <text class="gnote" x="320.0" y="140.0" text-anchor="middle">generate</text>
+        <path class="arrowhead" transform="translate(361.1,175.4) rotate(36.0)" d="M-5,-4.2 L5.5,0 L-5,4.2 Z"/>
+        <circle class="node" cx="386.6" cy="210.4" r="6"/>
+        <text class="gnote" x="411.3" y="206.3" text-anchor="start">fold</text>
+        <path class="arrowhead" transform="translate(386.6,253.6) rotate(108.0)" d="M-5,-4.2 L5.5,0 L-5,4.2 Z"/>
+        <circle class="node" cx="361.1" cy="288.6" r="6"/>
+        <text class="gnote" x="376.4" y="313.7" text-anchor="start">dock and filter</text>
+        <path class="arrowhead" transform="translate(320.0,302.0) rotate(180.0)" d="M-5,-4.2 L5.5,0 L-5,4.2 Z"/>
+        <circle class="node-hl" cx="278.9" cy="288.6" r="6"/>
+        <text class="gnote" x="263.6" y="313.7" text-anchor="end">yeast display</text>
+        <path class="arrowhead" transform="translate(253.4,253.6) rotate(252.0)" d="M-5,-4.2 L5.5,0 L-5,4.2 Z"/>
+        <circle class="node" cx="253.4" cy="210.4" r="6"/>
+        <text class="gnote" x="228.7" y="206.3" text-anchor="end">redesign</text>
+        <path class="arrowhead" transform="translate(278.9,175.4) rotate(324.0)" d="M-5,-4.2 L5.5,0 L-5,4.2 Z"/>
+        <text class="hlnote" x="320.0" y="236.0" text-anchor="middle">design, build, test</text>
+        </svg>
+        <figcaption class="fig-note"><strong>Fig. 5 |</strong> Two chains held together by disulfides, beside the compact single chain that replaces them, and the loop that closes the gap in activity: generate, fold, dock and filter, sort on yeast, redesign from what the structure shows.</figcaption>
+      </figure>
+
+      <h4>Key results</h4>
+      <ul>
+        <li>The pipeline runs end to end without manual intervention, screening <span class="hl">more than 10,000 variants</span> and passing the strongest few hundred to yeast display.</li>
+        <li>Contacts resolved experimentally feed back into the generative step, so each round designs against measured structure rather than prediction alone.</li>
+        <li>The loop is scaffold-agnostic. The same framework applies to other disulfide-rich therapeutic peptides.</li>
+        <li>Validation is ongoing, so I am not reporting potency numbers yet.</li>
+      </ul>
+
+      <details>
+        <summary>Methods</summary>
+        <ul>
+          <li>Generative design with ProteinMPNN, RFdiffusion and EvoPro; structure prediction with AlphaFold and ESMFold; docking with ZDOCK; interface filtering and neural network scoring; molecular dynamics on the survivors.</li>
+          <li>Yeast surface display against a soluble human insulin receptor probe, sorted by FACS and analyzed by flow cytometry.</li>
+          <li>Cryo-EM of the peptide-receptor complex, with resolved contacts returned to the design step.</li>
+          <li>Runs on HPC GPU nodes under SLURM.</li>
+        </ul>
+      </details>
+
+      <div class="chips"><span class="chip">ProteinMPNN</span><span class="chip">RFdiffusion</span><span class="chip">EvoPro</span><span class="chip">AlphaFold</span><span class="chip">ZDOCK</span><span class="chip">Molecular dynamics</span><span class="chip">Yeast display</span><span class="chip">Cryo-EM</span></div>
+    </article>
+
+    <!-- 6. SINA -->
+    <article class="proj" id="sina">
+      <h3>SINA: Agentic HPC for People Who Do Not Code</h3>
+      <div class="status"><span>Side project</span><span>Solo build</span><span><a href="https://github.com/RzaMsv/SINA-showcase">Showcase and screenshots</a></span></div>
+
+      <p class="result">Ask for a job in plain English and an agent writes the Slurm script, submits it and watches it run, so a wet-lab scientist can use a supercomputer without learning a shell.</p>
+
+      <h4>Background</h4>
+      <p>Every project on this page runs on the University of Utah's CHPC clusters, and the cluster is where most people in a wet lab stop. Before any science happens there is SSH, Duo, Slurm syntax, partitions and allocations, file transfer, conda environments and job accounting, each its own small wall. The computational work in a lab ends up funnelled through whoever is comfortable in a terminal. I built the tool I wanted for my own jobs, then made it usable by people who will never open one.</p>
+
+      <h4>What I did</h4>
+      <p>SINA, the Safavi Internal Node Agent, is a desktop app for macOS and Windows that installs without admin rights. It signs in with university credentials and Duo, connects to any of the CHPC clusters, and <span class="hl">puts an AI agent inside the session</span> with the terminal, the scheduler and the filesystem all in reach.</p>
+
+      <figure class="projfig">
+        <svg class="fig-svg wide" viewBox="0 0 760 356" role="img" aria-label="Left: the SINA sign-in panel with cluster choices and a connect button. Right: a plain-English request becomes a Slurm script, a submitted job and live monitoring.">
+        <rect class="panelcard" x="14" y="22" width="268" height="314" rx="10"/>
+        <text class="glabel" x="36.0" y="56.0" text-anchor="start">Sign in to CHPC</text>
+        <text class="ficap" x="36.0" y="78.0" text-anchor="start">UID</text>
+        <rect class="field" x="36" y="86" width="224" height="24" rx="5"/>
+        <text class="fival" x="46.0" y="103.0" text-anchor="start">u0000000</text>
+        <text class="ficap" x="36.0" y="126.0" text-anchor="start">CAMPUS PASSWORD</text>
+        <rect class="field" x="36" y="134" width="224" height="24" rx="5"/>
+        <text class="fival" x="46.0" y="151.0" text-anchor="start">••••••••</text>
+        <text class="ficap" x="36.0" y="182.0" text-anchor="start">CLUSTER</text>
+        <rect class="chipbox" x="36" y="190" width="76" height="24" rx="5"/>
+        <circle class="dot-b" cx="46" cy="202" r="2.6"/>
+        <text class="chiptx" x="54.0" y="206.0" text-anchor="start">Granite</text>
+        <rect class="chipsel" x="118" y="190" width="76" height="24" rx="5"/>
+        <circle class="dot-c" cx="128" cy="202" r="2.6"/>
+        <text class="chiptx" x="136.0" y="206.0" text-anchor="start">Notchpeak</text>
+        <rect class="chipbox" x="200" y="190" width="76" height="24" rx="5"/>
+        <circle class="dot-b" cx="210" cy="202" r="2.6"/>
+        <text class="chiptx" x="218.0" y="206.0" text-anchor="start">Kingspeak</text>
+        <rect class="chipbox" x="36" y="220" width="76" height="24" rx="5"/>
+        <circle class="dot-b" cx="46" cy="232" r="2.6"/>
+        <text class="chiptx" x="54.0" y="236.0" text-anchor="start">Lonepeak</text>
+        <rect class="chipbox" x="118" y="220" width="76" height="24" rx="5"/>
+        <circle class="dot-b" cx="128" cy="232" r="2.6"/>
+        <text class="chiptx" x="136.0" y="236.0" text-anchor="start">Frisco</text>
+        <text class="ficap" x="36.0" y="262.0" text-anchor="start">PROTECTED</text>
+        <rect class="chipbox" x="36" y="270" width="76" height="24" rx="5"/>
+        <circle class="dot-c" cx="46" cy="282" r="2.6"/>
+        <text class="chiptx" x="54.0" y="286.0" text-anchor="start">Redwood</text>
+        <rect class="btn" x="36" y="302" width="224" height="28" rx="6"/>
+        <text class="btntx" x="148.0" y="321.0" text-anchor="middle">Connect</text>
+        <text class="ficap" x="344.0" y="40.0" text-anchor="start">ASK IN PLAIN ENGLISH</text>
+        <rect class="stepcard" x="330" y="48" width="396" height="40" rx="8"/>
+        <text class="quotetx" x="346.0" y="74.0" text-anchor="start">"run my docking job on 4 GPUs for six hours"</text>
+        <path class="arrowline" d="M360,88 L360,106"/>
+        <path class="arrowhead" d="M356,106 L364,106 L360,113 Z"/>
+        <circle class="agentdot" cx="414" cy="100" r="7"/>
+        <text class="agenttx" x="426.0" y="104.0" text-anchor="start">agent</text>
+        <text class="ficap" x="344.0" y="132.0" text-anchor="start">THE AGENT WRITES THE SCRIPT</text>
+        <rect class="stepcard" x="330" y="140" width="396" height="40" rx="8"/>
+        <text class="codetx" x="346.0" y="166.0" text-anchor="start">#SBATCH --gres=gpu:4  --time=6:00:00</text>
+        <path class="arrowline" d="M360,180 L360,198"/>
+        <path class="arrowhead" d="M356,198 L364,198 L360,205 Z"/>
+        <circle class="agentdot" cx="414" cy="192" r="7"/>
+        <text class="agenttx" x="426.0" y="196.0" text-anchor="start">submits</text>
+        <text class="ficap" x="344.0" y="224.0" text-anchor="start">SUBMITTED AND WATCHED</text>
+        <rect class="stepcard" x="330" y="232" width="396" height="58" rx="8"/>
+        <rect class="barc" x="346" y="244" width="250" height="7" rx="3.5"/>
+        <text class="codetx" x="606.0" y="251.0" text-anchor="start">docking  running</text>
+        <rect class="barm" x="346" y="259" width="170" height="7" rx="3.5"/>
+        <text class="codetx" x="526.0" y="266.0" text-anchor="start">fold     queued</text>
+        <rect class="barm" x="346" y="274" width="120" height="7" rx="3.5"/>
+        <text class="codetx" x="476.0" y="281.0" text-anchor="start">mine     done</text>
+        <path class="arrowline" d="M296,178 L322,178"/>
+        <path class="arrowhead" d="M322,173 L330,178 L322,183 Z"/>
+        </svg>
+        <figcaption class="fig-note"><strong>Fig. 6 |</strong> Sign in to a cluster, then say what you want in ordinary language. The agent turns the request into a scheduler script, submits it and reports back while it runs.</figcaption>
+      </figure>
+
+      <h4>What it does</h4>
+      <ul>
+        <li><strong>Agentic job running.</strong> Describe the work in ordinary language. The agent writes the Slurm script, submits it, reads the logs when something fails and explains what went wrong.</li>
+        <li><strong>Or no agent at all.</strong> Fill in partition, CPUs, memory, GPUs and wall time and SINA generates the script, or write the script yourself. The generated script is always shown before it is submitted.</li>
+        <li><strong>Monitoring.</strong> Running and queued jobs, resource use, partition quotas, and usage history from a week out to a year.</li>
+        <li><strong>Files and environments.</strong> Browse, upload, download, move and delete across home and scratch, and switch conda environments.</li>
+        <li><strong>Guardrails.</strong> Agents are hidden on the protected-data cluster, and the app says plainly that whatever an agent reads leaves the cluster, so unpublished and patient data stay off them.</li>
+      </ul>
+
+      <details>
+        <summary>Methods</summary>
+        <ul>
+          <li>Electron, xterm.js and ssh2. Credentials are never stored, and each lab can point the app at its own Slurm account.</li>
+          <li>Several agent backends, from a university-licensed model to CHPC-hosted open models that need no sign-in of their own.</li>
+          <li>An independent lab tool, not built or endorsed by CHPC. The source is not public; the linked repository is a showcase with screenshots.</li>
+        </ul>
+      </details>
+
+      <div class="chips"><span class="chip">Electron</span><span class="chip">xterm.js</span><span class="chip">ssh2</span><span class="chip">Slurm</span><span class="chip">LLM agents</span><span class="chip">Desktop app</span></div>
+    </article>
+
   </section>
 
-  <section id="code">
-    <h2>Code and Data Analysis</h2>
-    <p>Smaller analysis projects on public datasets, available on <a href="https://github.com/RzaMsv">GitHub</a>:</p>
-    <div class="two">
-      <div class="card">
-        <h3><a href="https://github.com/RzaMsv/scRNAseq-coexpression">scRNAseq-coexpression</a></h3>
-        <p>Seurat in R, then Python, to find genes co-expressed with PD-1 in CD4 T cells (GSE212009).</p>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com/RzaMsv/Autofluorescence-clustering">Autofluorescence-clustering</a></h3>
-        <p>Characterizing immune cells by their autofluorescence activity.</p>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com/RzaMsv/DESeq2">DESeq2</a></h3>
-        <p>Differential expression and MA plot from GSE52778 RNA-seq data.</p>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com/RzaMsv/RNAseq-Basics">RNAseq-Basics</a></h3>
-        <p>Heatmap generation from GSE183947 RNA-seq data.</p>
-      </div>
-    </div>
-  </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="card">
-      <div class="skill-row">
-        <strong>Machine learning and AI for protein design</strong>
-        <span>PyTorch, multimodal classifiers (PLM + GNN), RFdiffusion, ProteinMPNN, EvoPro, BindCraft, AlphaFold, ESMFold, ESM-2, ESM-C, ESM3</span>
-      </div>
-      <div class="skill-row">
-        <strong>Bioinformatics and omics</strong>
-        <span>Large-scale sequence mining, transcriptome analysis, phylogenetics (MAFFT, IQ-TREE), CLANS, coevolution analysis, single-cell RNA-seq (Seurat), differential expression (DESeq2), R and Python</span>
-      </div>
-      <div class="skill-row">
-        <strong>Structural modeling</strong>
-        <span>Structure prediction, molecular docking (ZDOCK), Rosetta, molecular dynamics (GROMACS), PyMOL</span>
-      </div>
-      <div class="skill-row">
-        <strong>High-performance computing</strong>
-        <span>SLURM, Linux, multi-GPU workflows on the University of Utah CHPC cluster</span>
-      </div>
-      <div class="skill-row">
-        <strong>Wet lab</strong>
-        <span>Yeast display screening (FACS, flow cytometry, FlowJo), receptor activation assays, ELISA, protein expression and purification, in vivo pharmacology and histology, fluorescence microscopy and ImageJ analysis</span>
-      </div>
-    </div>
-  </section>
 
   <section id="honors">
     <h2>Honors and Presentations</h2>
-    <div class="card">
+    <div class="panel">
       <ul>
-        <li><strong>NIH T32 Training Grant</strong>, Computational Approaches to Diabetes Research (2024–2026)</li>
+        <li><strong>NIH T32 Training Grant</strong>, Computational Approaches to Diabetes Research (2024&ndash;2026)</li>
         <li><strong>Best Flash Talk Award</strong>, Boulder Peptide Symposium (2025)</li>
         <li><strong>Travel Award</strong>, Boulder Peptide Symposium (2025)</li>
         <li>NeurIPS Workshops (2025): MLSB, LLM4H, AI4H</li>
@@ -369,9 +1203,9 @@
 
   <section id="education">
     <h2>Education</h2>
-    <div class="card">
+    <div class="panel">
       <ul>
-        <li><strong>Ph.D., Molecular Pharmaceutics</strong>, University of Utah (2021–2026), GPA 3.95</li>
+        <li><strong>Ph.D., Molecular Pharmaceutics</strong>, University of Utah (2021&ndash;2027), defending February 2027, GPA 3.95</li>
         <li><strong>Doctorate in Pharmacy (PharmD)</strong>, Tehran University of Medical Sciences (2017)</li>
       </ul>
     </div>
